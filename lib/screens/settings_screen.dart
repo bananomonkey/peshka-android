@@ -162,6 +162,22 @@ class SettingsScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              SectionTitle(strings.fairPlayTitle),
+              Text(
+                strings.fairPlayNote,
+                style: const TextStyle(
+                  color: kMuted,
+                  fontSize: 12,
+                  height: 1.35,
+                ),
+              ),
+            ],
+          ),
+        ),
+        AppCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
               SectionTitle(
                 strings.floatingWindows,
                 subtitle: strings.floatingWindowsSubtitle,

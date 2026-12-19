@@ -26,9 +26,10 @@ It lists only `SYSTEM_ALERT_WINDOW`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_M
   turn when you enable auto-play. To know whether Peshka itself is in the foreground, the service reads the
   package name of the active window from Android's window-change events; it does not read or store the text or
   content of windows and never sends anything anywhere. You can turn it off at any time in Android settings.
-- **Your settings and history** (chosen language, side, arrow options, recent recognised positions) are kept in
-  the app's private storage on the phone. Peshka never sends them anywhere. Like any Android app, they may be
-  included in the system backup if you have Android backup enabled on your device.
+- **Your settings and history** (chosen language, side, arrow options, recent recognised positions and the
+  offline game you saved with **Save**) are kept in the app's private storage on the phone. Peshka never sends
+  them anywhere. Like any Android app, they may be included in the system backup if you have Android backup
+  enabled on your device.
 - **No analytics, no crash reporters, no ads.**
 
 Questions or concerns: open an issue on GitHub.
@@ -62,8 +63,8 @@ aapt2 dump permissions Peshka-1.0.0.apk
   открыта ли сама Peshka, служба читает имя пакета активного окна из событий смены окон Android; она не читает
   и не сохраняет текст или содержимое окон и ничего никуда не отправляет. Её можно в любой момент выключить в
   настройках Android.
-- **Настройки и история** (выбранный язык, сторона, параметры стрелки, последние распознанные позиции)
-  хранятся в закрытом хранилище приложения на телефоне. Peshka никуда их не отправляет. Как и у любого
-  Android-приложения, они могут попасть в системную резервную копию, если на устройстве включено резервное
-  копирование Android.
+- **Настройки и история** (выбранный язык, сторона, параметры стрелки, последние распознанные позиции и
+  сохранённая кнопкой **«Сохранить»** офлайн-партия) хранятся в закрытом хранилище приложения на телефоне.
+  Peshka никуда их не отправляет. Как и у любого Android-приложения, они могут попасть в системную резервную
+  копию, если на устройстве включено резервное копирование Android.
 - **Никакой аналитики, отчётов о падениях и рекламы.**

@@ -61,7 +61,8 @@
         "Translucent arrow for the recommended move and every mandatory capture",
         "Hints hidden on the opponent's turn",
         "Optional auto-play via an accessibility service for your side only",
-        "Offline game against the engine on its own board with three levels",
+        "Offline game against the engine on its own board with three levels, undo, save/resume, PDN export/import and draw detection",
+        "Fair-play reminder: hints and auto-play against other people without their consent are unfair",
         "8 interface languages including Russian, English and Simplified Chinese",
         "No internet permission, no ads, no accounts, no analytics"
       ],
@@ -207,6 +208,7 @@
         <div class="card">
           <h3>A full game against the same engine</h3>
           <p>Pick white or black and one of three levels — Fast, Standard or Strong. Tap a piece and its destination; move chips let you choose between capture variants; the game log keeps the notation. The engine that answers is the same one that powers the hints.</p>
+          <p>Undo your last move, save the game and resume it later, export it as PDN or paste a PDN/FEN to replay it. A draw is declared on threefold repetition or after 15 moves by each side with kings only and no captures.</p>
         </div>
         <div class="card">
           <h3>Four reasons to use it</h3>
@@ -216,6 +218,10 @@
             <li><b>Fallback:</b> when screen capture or recognition is unavailable, you can still play.</li>
             <li><b>Auto-play demo:</b> with auto-play on, the bot applies both your recommended move and the opponent's reply locally, without AccessibilityService.</li>
           </ul>
+        </div>
+        <div class="card">
+          <h3>Fair play</h3>
+          <p>Peshka is a training and analysis assistant. Using hints or auto-play against other people without their consent is unfair; the app shows this reminder in Settings and on first launch.</p>
         </div>
       </div>
     </div>
@@ -264,12 +270,12 @@
     <p class="sub">Short answers; more details are in the <a href="https://github.com/bananomonkey/peshka-android#readme">README</a>.</p>
     <details open><summary>Is Peshka free and open source?</summary><p>Yes. Peshka is free software under GPL-3.0, with no ads, accounts or paid features. The source code and APK are on GitHub.</p></details>
     <details><summary>Does it work offline? Does it have internet permission?</summary><p>Yes, it works fully offline and the release APK does not request the <code>INTERNET</code> permission at all. Recognition, the engine, the panel and the offline game all run on the phone.</p></details>
-    <details><summary>What is the point of the offline game if the bot cannot see draughts.io?</summary><p>The offline game is a full game against the built-in engine on its own board inside Peshka. It is a training and analysis mode against the same engine, an alternative when you do not want to use draughts.io or screen capture, a fallback if recognition is unavailable, and a demo of auto-play without an accessibility service: the bot can play both your move and the opponent's reply locally.</p></details>
+    <details><summary>What is the point of the offline game if the bot cannot see draughts.io?</summary><p>The offline game is a full game against the built-in engine on its own board inside Peshka. It is a training and analysis mode against the same engine, an alternative when you do not want to use draughts.io or screen capture, a fallback if recognition is unavailable, and a demo of auto-play without an accessibility service: the bot can play both your move and the opponent's reply locally. It supports undo, save/resume, PDN export/import and draw detection (threefold repetition; 15 moves by each side with kings only and no captures).</p></details>
     <details><summary>Which rules are supported?</summary><p>Russian draughts 8×8: mandatory captures, men capture backwards, multi-capture series, flying kings, promotion to king during a series with continuation, and no capturing the same piece twice. International 10×10 and English draughts are not implemented.</p></details>
     <details><summary>Which languages does the interface support?</summary><p>Russian, English, Spanish, Portuguese, French, German, Turkish and Simplified Chinese. The language applies to the Flutter UI, the floating panel, the notification and native error messages.</p></details>
     <details><summary>How well does it recognise draughts.io boards?</summary><p>Peshka recognises boards, men, kings and highlights on classic dark and warm wooden themes, including Chat Arena boards. It is tested on 15 real phone screenshots and synthetic frames. If a theme is too different, Peshka honestly says the position could not be recognised instead of guessing; there is no manual calibration editor.</p></details>
     <details><summary>Was it tested on a real phone?</summary><p>Yes. Peshka 1.0.0 was tested on a physical Tecno Spark 30, and the release was also installed and smoke-tested on an Android 11 emulator: onboarding, all tabs and screens, floating panel, <span class="glyph blue">↻</span> restart and stopping via <span class="glyph red">■</span> in English, Russian and Chinese. Recognition is covered by real phone screenshots and 15 fixtures. Reports from other phones, themes and auto-play setups are welcome — see the Phone report issue template.</p></details>
-    <details><summary>What are the known limits?</summary><p>No draw or repetition rules in the offline game yet; the release APK is signed with the standard Android debug key for sideloading, not for Google Play; and only Russian draughts 8×8 is supported.</p></details>
+    <details><summary>What are the known limits?</summary><p>The offline game has no manual board editor yet; the release APK is signed with the standard Android debug key for sideloading, not for Google Play; and only Russian draughts 8×8 is supported.</p></details>
   </div>
 </section>
 

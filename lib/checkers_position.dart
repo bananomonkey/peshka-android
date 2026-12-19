@@ -102,6 +102,55 @@ class CheckersPosition {
     return '${whiteToMove ? 'W' : 'B'}:W${format(white)}:B${format(black)}';
   }
 
+  /// Parses a PDN FEN such as `W:W1,K5:B7,12` into a logical board and turn.
+  /// Returns null when the string is malformed.
+  static ({List<String> cells, String turn})? fromFen(String fen) {
+    final parts = fen.trim().split(':');
+    if (parts.length != 3) return null;
+    final turn = switch (parts[0].toUpperCase()) {
+      'W' => 'white',
+      'B' => 'black',
+      _ => null,
+    };
+    if (turn == null) return null;
+    final board = emptyBoard();
+    var white = 0;
+    var black = 0;
+
+    bool place(String side, String list) {
+      final label = side.toUpperCase();
+      if (!list.startsWith(label)) return false;
+      final body = list.substring(1);
+      if (body.isEmpty) return true;
+      for (final raw in body.split(',')) {
+        final token = raw.trim().toUpperCase();
+        if (token.isEmpty) continue;
+        final isKing = token.startsWith('K');
+        final number = int.tryParse(isKing ? token.substring(1) : token);
+        if (number == null || number < 1 || number > squares) return false;
+        final sq = number - 1;
+        final (row, col) = sqToRowCol(sq);
+        final code = switch ((side.toUpperCase(), isKing)) {
+          ('W', false) => 'w',
+          ('W', true) => 'W',
+          ('B', false) => 'b',
+          _ => 'B',
+        };
+        board[row * 8 + col] = code;
+        if (side.toUpperCase() == 'W') {
+          white++;
+        } else {
+          black++;
+        }
+      }
+      return true;
+    }
+
+    if (!place('W', parts[1]) || !place('B', parts[2])) return null;
+    if (white > 12 || black > 12 || white + black == 0) return null;
+    return (cells: board, turn: turn);
+  }
+
   static bool isWhitePiece(String code) => code == 'w' || code == 'W';
   static bool isBlackPiece(String code) => code == 'b' || code == 'B';
   static bool isKing(String code) => code == 'W' || code == 'B';

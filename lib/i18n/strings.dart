@@ -867,6 +867,207 @@ class AppStrings {
     '你在自己的棋盘上走棋，引擎代表对手应招。',
   );
 
+  String get undoMove => _t(
+    'Отменить ход',
+    'Undo move',
+    'Deshacer jugada',
+    'Desfazer jogada',
+    'Annuler le coup',
+    'Zug zurücknehmen',
+    'Hamleyi geri al',
+    '悔棋',
+  );
+  String get saveGame => _t(
+    'Сохранить',
+    'Save',
+    'Guardar',
+    'Salvar',
+    'Enregistrer',
+    'Speichern',
+    'Kaydet',
+    '保存',
+  );
+  String get resumeGame => _t(
+    'Продолжить',
+    'Resume',
+    'Continuar',
+    'Continuar',
+    'Reprendre',
+    'Fortsetzen',
+    'Devam et',
+    '继续',
+  );
+  String get gameSaved => _t(
+    'Партия сохранена',
+    'Game saved',
+    'Partida guardada',
+    'Partida salva',
+    'Partie enregistrée',
+    'Spiel gespeichert',
+    'Oyun kaydedildi',
+    '对局已保存',
+  );
+  String get noSavedGame => _t(
+    'Нет сохранённой партии',
+    'No saved game',
+    'No hay partida guardada',
+    'Nenhuma partida salva',
+    'Aucune partie enregistrée',
+    'Kein gespeichertes Spiel',
+    'Kayıtlı oyun yok',
+    '没有已保存的对局',
+  );
+  String get exportPdn => _t(
+    'Экспорт PDN',
+    'Export PDN',
+    'Exportar PDN',
+    'Exportar PDN',
+    'Exporter PDN',
+    'PDN exportieren',
+    'PDN dışa aktar',
+    '导出 PDN',
+  );
+  String get importPdn => _t(
+    'Импорт PDN',
+    'Import PDN',
+    'Importar PDN',
+    'Importar PDN',
+    'Importer PDN',
+    'PDN importieren',
+    'PDN içe aktar',
+    '导入 PDN',
+  );
+  String get pdnExportTitle => _t(
+    'PDN партии',
+    'Game PDN',
+    'PDN de la partida',
+    'PDN da partida',
+    'PDN de la partie',
+    'PDN der Partie',
+    'Oyun PDN’si',
+    '对局 PDN',
+  );
+  String get pdnImportTitle => _t(
+    'Вставьте PDN',
+    'Paste PDN',
+    'Pegar PDN',
+    'Colar PDN',
+    'Coller un PDN',
+    'PDN einfügen',
+    'PDN yapıştır',
+    '粘贴 PDN',
+  );
+  String get copy => _t(
+    'Копировать',
+    'Copy',
+    'Copiar',
+    'Copiar',
+    'Copier',
+    'Kopieren',
+    'Kopyala',
+    '复制',
+  );
+  String get close => _t(
+    'Закрыть',
+    'Close',
+    'Cerrar',
+    'Fechar',
+    'Fermer',
+    'Schließen',
+    'Kapat',
+    '关闭',
+  );
+  String get load => _t(
+    'Загрузить',
+    'Load',
+    'Cargar',
+    'Carregar',
+    'Charger',
+    'Laden',
+    'Yükle',
+    '加载',
+  );
+  String get pdnCopied => _t(
+    'PDN скопирован в буфер обмена',
+    'PDN copied to clipboard',
+    'PDN copiado al portapapeles',
+    'PDN copiado para a área de transferência',
+    'PDN copié dans le presse-papiers',
+    'PDN in die Zwischenablage kopiert',
+    'PDN panoya kopyalandı',
+    'PDN 已复制到剪贴板',
+  );
+  String get pdnImportFailed => _t(
+    'Не удалось разобрать PDN',
+    'Could not parse the PDN',
+    'No se pudo analizar el PDN',
+    'Não foi possível analisar o PDN',
+    'Impossible d’analyser le PDN',
+    'PDN konnte nicht gelesen werden',
+    'PDN çözümlenemedi',
+    '无法解析 PDN',
+  );
+  String get pdnImported => _t(
+    'Партия загружена из PDN',
+    'Game loaded from PDN',
+    'Partida cargada desde PDN',
+    'Partida carregada do PDN',
+    'Partie chargée depuis le PDN',
+    'Spiel aus PDN geladen',
+    'Oyun PDN’den yüklendi',
+    '已从 PDN 加载对局',
+  );
+  String get drawPill => _t(
+    'ничья',
+    'draw',
+    'tablas',
+    'empate',
+    'nulle',
+    'Remis',
+    'berabere',
+    '和棋',
+  );
+  String get drawRepetition => _t(
+    'Ничья: позиция повторилась трижды',
+    'Draw: the position repeated three times',
+    'Tablas: la posición se repitió tres veces',
+    'Empate: a posição se repetiu três vezes',
+    'Nulle : la position s’est répétée trois fois',
+    'Remis: die Stellung ist dreimal vorgekommen',
+    'Berabere: konum üç kez tekrarlandı',
+    '和棋：同一局面出现三次',
+  );
+  String get drawKingMoves => _t(
+    'Ничья: 15 ходов дамками без взятий',
+    'Draw: 15 moves by each side with kings only and no captures',
+    'Tablas: 15 jugadas por bando solo con damas y sin capturas',
+    'Empate: 15 jogadas de cada lado só com damas e sem capturas',
+    'Nulle : 15 coups par camp avec les dames seules et sans prise',
+    'Remis: 15 Züge je Seite nur mit Damen ohne Schlagzug',
+    'Berabere: her iki taraf da sadece damalarla ve alma olmadan 15 hamle yaptı',
+    '和棋：双方仅用王棋走满 15 步且无吃子',
+  );
+  String get fairPlayTitle => _t(
+    'Честная игра',
+    'Fair play',
+    'Juego limpio',
+    'Jogo limpo',
+    'Fair-play',
+    'Faires Spiel',
+    'Adil oyun',
+    '公平对弈',
+  );
+  String get fairPlayNote => _t(
+    'Peshka — помощник для тренировки и анализа. Использовать подсказки или автоигру в партиях против других людей без их согласия нечестно.',
+    'Peshka is a training and analysis assistant. Using hints or auto-play against other people without their consent is unfair.',
+    'Peshka es un asistente de entrenamiento y análisis. Usar pistas o el autojuego contra otras personas sin su consentimiento es injusto.',
+    'Peshka é um assistente de treino e análise. Usar dicas ou o autojogo contra outras pessoas sem o consentimento delas é injusto.',
+    'Peshka est un assistant d’entraînement et d’analyse. Utiliser les indices ou le jeu automatique contre d’autres personnes sans leur accord est déloyal.',
+    'Peshka ist ein Trainings- und Analysehelfer. Hinweise oder Autospiel gegen andere Personen ohne deren Zustimmung einzusetzen ist unfair.',
+    'Peshka bir antrenman ve analiz yardımcısıdır. İpuçlarını veya otomatik oyunu başkalarına karşı onların rızası olmadan kullanmak haksızlıktır.',
+    'Peshka 是训练与分析助手。未经对方同意而在对局中使用提示或自动走棋是不公平的。',
+  );
+
   // Settings
   String get yourSideTitle => _t(
     'Ваша сторона',

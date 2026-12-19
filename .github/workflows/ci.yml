@@ -10,6 +10,14 @@ permissions:
   contents: read
 
 jobs:
+  docs:
+    name: Docs links and images
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check documentation links, images and anchors
+        run: python3 tool/check_docs.py
+
   go-engine:
     name: Go engine tests
     runs-on: ubuntu-24.04

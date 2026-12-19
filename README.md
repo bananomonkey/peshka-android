@@ -5,7 +5,7 @@
 <h1 align="center">Peshka: Russian draughts analysis for draughts.io</h1>
 
 <p align="center">
-  <a href="https://github.com/bananomonkey/peshka-android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/bananomonkey/peshka-android?style=flat-square&color=FFB000&label=release"></a>
+  <a href="https://github.com/bananomonkey/peshka-android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/bananomonkey/peshka-android?style=flat-square&color=2563EB&label=release"></a>
   <a href="https://github.com/bananomonkey/peshka-android/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/bananomonkey/peshka-android/total?style=flat-square&color=46D778"></a>
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
@@ -57,8 +57,11 @@ All releases: [github.com/bananomonkey/peshka-android/releases](https://github.c
   Peshka itself.
 - **Offline game** against the engine on its own board: pick white or black, one of three strength levels
   (Fast, Standard, Strong), move by tapping a piece and its destination, choose between capture variants with
-  move chips, and follow the game log. With auto-play enabled the bot also plays your moves locally, without
-  the accessibility service.
+  move chips, and follow the game log. Undo a move, save and resume a game, export or import PDN, and play with
+  draw detection (threefold repetition; 15 moves by each side with kings only and no captures). With auto-play
+  enabled the bot also plays your moves locally, without the accessibility service.
+- **Fair play**: Peshka is a training and analysis assistant. Settings and onboarding remind you that using
+  hints or auto-play against other people without their consent is unfair.
 - **3 tabs** — Analysis, Game, Settings — with swipe navigation between them.
 - **8 interface languages**: Русский, English, Español, Português, Français, Deutsch, Türkçe and 简体中文
   (Simplified Chinese). The choice is made on first launch and can be changed in Settings; it applies to the
@@ -133,7 +136,18 @@ settings. When enabled and the analysis is active:
 
 The bot cannot see an external draughts.io board, so the **Game** tab gives you a full board of its own inside
 Peshka. It is a complete game against the built-in Go engine: you move your pieces by tapping, the engine answers
-for the opponent, and every capture variant is offered as a chip. It is useful as:
+for the opponent, and every capture variant is offered as a chip. It also keeps the game usable as a study tool:
+
+- **Draw rules** — a draw is declared on threefold repetition of the same position and turn, or after 15 moves
+  by each side (30 plies) with kings only and no captures.
+- **Undo** — rewinds to the last position where it was your turn, removing the bot's reply and your move together.
+- **Save and resume** — the current game (board, side, level, log and draw counters) is stored in the app's
+  private storage on the phone; nothing leaves the device.
+- **PDN export and import** — copy the game as PDN from a dialog, or paste a PDN/FEN to replay it. Imported moves
+  are validated against the engine's legal moves.
+- When several captures end on the same square, pick the variant with the move chip.
+
+It is useful as:
 
 - **training and analysis** of positions against the same engine that powers the suggestions;
 - an **alternative** when you want to play a game without draughts.io or screen capture permissions;
@@ -172,7 +186,8 @@ shown include earlier versions):
 | ![](docs/images/game/06-chat-arena-capture.jpg) | ![](docs/images/game/07-warm-opponent-turn.jpg) |
 | A king and an arrow on a warm board | Warm theme, opponent's turn — hints hidden |
 
-The screenshots above were taken on a phone. The app UI screenshots in this README were captured on an Android 11
+The screenshots above were taken on a phone. Opponent nicknames, avatars and header text in the 04–07 screenshots
+are blurred with `docs/tools/mask_privacy.py`. The app UI screenshots in this README were captured on an Android 11
 emulator; physical-device tests were done on a Tecno Spark 30 (see [Tested phones](#tested-phones)).
 
 ## Install and first run
@@ -216,7 +231,8 @@ AnalysisController.kt: frame stabilisation, side & turn resolution, grace period
 | `main.dart`, `app.dart` | Entry point, `ProviderScope`, Material 3 theme, `HomeShell` with 3 tabs and swipe navigation |
 | `screens/onboarding_screen.dart` | First-launch language picker (8 languages) |
 | `screens/analysis_screen.dart` | Start/stop, permissions, status card, manual turn choice, recommendation or "opponent's turn" card |
-| `screens/offline_screen.dart` | Offline game against the engine: side, level, board, move chips, history, local auto-play |
+| `screens/offline_screen.dart` | Offline game against the engine: side, level, board, move chips, history, local auto-play, undo, save/resume, PDN export/import, draw status |
+| `offline_rules.dart`, `pdn.dart` | Offline draw tracker (threefold repetition, kings-only move limit), PDN reader/writer and FEN helpers |
 | `screens/settings_screen.dart` | Language, side, panel and arrow options, auto-play + accessibility, performance presets, floating panel button legend |
 | `widgets/board_view.dart`, `widgets/common.dart` | Board with selection/target highlights and shared cards/widgets |
 | `i18n/strings.dart` | `AppLanguage`, `AppStrings` in 8 languages, localized statuses |
@@ -252,7 +268,7 @@ AnalysisController.kt: frame stabilisation, side & turn resolution, grace period
 |---|---|---|
 | Go engine: rules, perft, evaluation, search, alternative captures | `cd native_engine && go test ./...` | 27 tests passed |
 | Kotlin JVM: `PositionModel` (17), `AnalysisLogic` (12), `Vision` (31), `NativeStrings` (2) | `cd android && ./gradlew :app:testDebugUnitTest` | 62 tests passed |
-| Flutter/Dart: coordinates, FEN, models, localization, onboarding, widget flows, panel legend, Chinese UI, offline game and auto-play | `flutter test` | 58 tests passed |
+| Flutter/Dart: coordinates, FEN, models, localization, onboarding, widget flows, panel legend, Chinese UI, offline game, undo, save/resume, PDN export/import, draw rules and auto-play | `flutter test` | 69 tests passed |
 | Static analysis | `dart analyze lib test` | No issues found |
 
 **Real CV fixtures.** `android/app/src/test/resources/` contains 15 RGB frames decoded from real draughts.io
@@ -294,6 +310,7 @@ Tools for the pictures in this repository:
 python3 docs/tools/render_banner.py    # docs/images/banner.png, banner-ru.png
 python3 docs/tools/render_screens.py   # docs/images/screens*.png
 python3 docs/tools/render_action.py    # docs/images/action.png
+python3 docs/tools/mask_privacy.py     # blur opponent names/avatars and header text in game screenshots
 python3 docs/tools/render_icon.py      # site icons
 python3 tool/generate_icon.py          # launcher icon
 ```
@@ -308,8 +325,10 @@ python3 tool/generate_icon.py          # launcher icon
 - **Recognition** is covered by 15 real screenshots and synthetic frames, but draughts.io themes keep changing;
   if a theme or scale is very different, Peshka honestly reports that the position could not be recognised
   instead of guessing. There is no manual calibration or position editor any more.
-- **Offline game** does not implement draw/repetition rules yet; when several captures end on the same square,
-  pick a variant with the move chip.
+- **Offline game** implements local draw detection (threefold repetition; 15 moves by each side with kings only
+  and no captures), undo, save/resume and PDN export/import, but has no manual board editor yet. PDN import
+  replays and validates moves through the local engine; when several captures end on the same square, pick a
+  variant with the move chip.
 - **Signed with the debug key**, so the APK is suitable for sideloading and testing, not for Google Play.
 - Only **Russian draughts 8×8** is supported; international 10×10 and English draughts are not implemented.
 - **No internet permission** also means there is no online leaderboard, cloud sync or in-app update checker.

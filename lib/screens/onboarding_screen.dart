@@ -54,6 +54,19 @@ class LanguageOnboardingScreen extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: kMuted, fontSize: 14, height: 1.4),
               ),
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Text(
+                  ref.read(stringsProvider).fairPlayNote,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: kMuted,
+                    fontSize: 12,
+                    height: 1.35,
+                  ),
+                ),
+              ),
               const Spacer(flex: 2),
               for (final lang in AppLanguage.all)
                 Padding(

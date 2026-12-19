@@ -55,6 +55,13 @@ Future<void> scrollTo(WidgetTester tester, Finder target) async {
   await tester.pump();
 }
 
+Future<void> tapA3(WidgetTester tester) async {
+  final rect = tester.getRect(find.byType(BoardView));
+  final cell = rect.width / 8;
+  await tester.tapAt(rect.topLeft + Offset(cell * 0.5, cell * 5.5));
+  await tester.pump();
+}
+
 Finder inAnalysis(Finder finder) =>
     find.descendant(of: find.byType(AnalysisScreen), matching: finder);
 
@@ -814,5 +821,175 @@ void main() {
     final board = tester.widget<BoardView>(find.byType(BoardView));
     expect(board.cells[CheckersPosition.sqToIndex(20)], '.');
     expect(board.cells[CheckersPosition.sqToIndex(16)], 'w');
+  });
+
+  testWidgets('offline game undo restores the previous human turn', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    final bridge = FakeAnalysisBridge();
+    bridge.offlineLegalHandler = (cells, turn) => jsonEncode({
+      'ok': true,
+      'moves': [
+        {
+          'notation': 'a3-b4',
+          'from': 20,
+          'to': 16,
+          'path': [20, 16],
+          'captures': <int>[],
+          'promoted': false,
+        },
+      ],
+    });
+    bridge.offlineBestHandler = (cells, turn, depth, timeMs) => jsonEncode({
+      'ok': true,
+      'from': 8,
+      'to': 12,
+      'notation': 'b6-a5',
+      'path': [8, 12],
+      'captures': <int>[],
+      'promoted': false,
+      'score': 5,
+      'depth': depth,
+      'nodes': 500,
+      'elapsedMs': 25,
+    });
+    await pumpApp(tester, bridge: bridge);
+    await tester.tap(find.byIcon(Icons.sports_esports_outlined));
+    await tester.pumpAndSettle();
+
+    // Human plays a3-b4, bot answers b6-a5.
+    await tapA3(tester);
+    await tester.tap(find.widgetWithText(ActionChip, 'a3-b4'));
+    await tester.pumpAndSettle();
+    expect(find.text('Последний ход: Чёрные: b6-a5'), findsOneWidget);
+
+    // Undo removes the bot reply and the human move together.
+    await tester.tap(find.text('Отменить ход'));
+    await tester.pumpAndSettle();
+    final board = tester.widget<BoardView>(find.byType(BoardView));
+    expect(board.cells[CheckersPosition.sqToIndex(20)], 'w');
+    expect(board.cells[CheckersPosition.sqToIndex(16)], '.');
+    expect(board.cells[CheckersPosition.sqToIndex(8)], 'b');
+    expect(find.text('Ваш ход — выберите шашку'), findsOneWidget);
+  });
+
+  testWidgets('offline game save and resume restores the board', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    final bridge = FakeAnalysisBridge();
+    bridge.offlineLegalHandler = (cells, turn) => jsonEncode({
+      'ok': true,
+      'moves': [
+        {
+          'notation': 'a3-b4',
+          'from': 20,
+          'to': 16,
+          'path': [20, 16],
+          'captures': <int>[],
+          'promoted': false,
+        },
+      ],
+    });
+    bridge.offlineBestHandler = (cells, turn, depth, timeMs) => jsonEncode({
+      'ok': true,
+      'from': 8,
+      'to': 12,
+      'notation': 'b6-a5',
+      'path': [8, 12],
+      'captures': <int>[],
+      'promoted': false,
+      'score': 5,
+      'depth': depth,
+      'nodes': 500,
+      'elapsedMs': 25,
+    });
+    await pumpApp(tester, bridge: bridge);
+    await tester.tap(find.byIcon(Icons.sports_esports_outlined));
+    await tester.pumpAndSettle();
+
+    await tapA3(tester);
+    await tester.tap(find.widgetWithText(ActionChip, 'a3-b4'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Сохранить'));
+    await tester.pumpAndSettle();
+
+    // Start a new game, then resume the saved one.
+    await tester.tap(find.text('Новая партия'));
+    await tester.pumpAndSettle();
+    var board = tester.widget<BoardView>(find.byType(BoardView));
+    expect(board.cells[CheckersPosition.sqToIndex(20)], 'w');
+
+    await tester.tap(find.text('Продолжить'));
+    await tester.pumpAndSettle();
+    board = tester.widget<BoardView>(find.byType(BoardView));
+    expect(board.cells[CheckersPosition.sqToIndex(20)], '.');
+    expect(board.cells[CheckersPosition.sqToIndex(16)], 'w');
+    expect(board.cells[CheckersPosition.sqToIndex(8)], '.');
+    expect(board.cells[CheckersPosition.sqToIndex(12)], 'b');
+    expect(find.textContaining('Чёрные: b6-a5'), findsWidgets);
+  });
+
+  testWidgets('offline game exports PDN and imports it back', (tester) async {
+    usePhoneViewport(tester);
+    final bridge = FakeAnalysisBridge();
+    bridge.offlineLegalHandler = (cells, turn) => jsonEncode({
+      'ok': true,
+      'moves': [
+        {
+          'notation': 'a3-b4',
+          'from': 20,
+          'to': 16,
+          'path': [20, 16],
+          'captures': <int>[],
+          'promoted': false,
+        },
+      ],
+    });
+    bridge.offlineBestHandler = (cells, turn, depth, timeMs) => jsonEncode({
+      'ok': true,
+      'from': 8,
+      'to': 12,
+      'notation': 'b6-a5',
+      'path': [8, 12],
+      'captures': <int>[],
+      'promoted': false,
+      'score': 5,
+      'depth': depth,
+      'nodes': 500,
+      'elapsedMs': 25,
+    });
+    await pumpApp(tester, bridge: bridge);
+    await tester.tap(find.byIcon(Icons.sports_esports_outlined));
+    await tester.pumpAndSettle();
+
+    await tapA3(tester);
+    await tester.tap(find.widgetWithText(ActionChip, 'a3-b4'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Экспорт PDN'));
+    await tester.pumpAndSettle();
+    expect(find.text('PDN партии'), findsOneWidget);
+    expect(find.textContaining('1. a3-b4 b6-a5'), findsOneWidget);
+    await tester.tap(find.text('Закрыть'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Новая партия'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Импорт PDN'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextField),
+      '[Event "Offline game"]\n1. a3-b4 b6-a5 *',
+    );
+    await tester.tap(find.text('Загрузить'));
+    await tester.pumpAndSettle();
+
+    final board = tester.widget<BoardView>(find.byType(BoardView));
+    expect(board.cells[CheckersPosition.sqToIndex(20)], '.');
+    expect(board.cells[CheckersPosition.sqToIndex(16)], 'w');
+    expect(board.cells[CheckersPosition.sqToIndex(8)], '.');
+    expect(board.cells[CheckersPosition.sqToIndex(12)], 'b');
   });
 }

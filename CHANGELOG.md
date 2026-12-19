@@ -5,6 +5,36 @@ from its section here.
 
 ## Unreleased
 
+### Offline game
+
+- Draw detection: threefold repetition of the same position and turn, and 15 moves by each side (30 plies)
+  with kings only and no captures; the draw reason is shown in the status card and saved with the game.
+- Undo: rewinds to the last position where it was the human's turn, removing the bot reply and the human move
+  together.
+- Save and resume: the current offline game (board, side, level, log and draw counters) is stored in
+  `SharedPreferences` on the phone under `offline_saved_game_v1`.
+- PDN export (dialog with copy-to-clipboard) and PDN/FEN import with move replay and validation through the local
+  engine.
+- New `lib/pdn.dart` (PDN parser/builder, FEN helpers) and `lib/offline_rules.dart` (`DrawTracker`), plus
+  `CheckersPosition.fromFen`; new unit tests in `test/pdn_and_rules_test.dart` and widget tests for undo,
+  save/resume and PDN export/import.
+
+### Interface and settings
+
+- Fair-play card in Settings and a fair-play note on the first-launch onboarding screen, localized in all
+  8 languages: hints and auto-play against other people without their consent are unfair.
+
+### Privacy and screenshots
+
+- Added `docs/tools/mask_privacy.py` to blur opponent nicknames, avatars and header text in the real-game
+  screenshots; masked `04-chat-arena-warm.jpg`, `05-chat-arena-hint.jpg`, `06-chat-arena-capture.jpg` and
+  `07-warm-opponent-turn.jpg`, and regenerated `action.png`.
+
+### CI
+
+- Added a documentation check job to CI: verifies relative links, images and anchors in Markdown and the
+  website, and checks that local images referenced by the READMEs and pages exist.
+
 ### Documentation
 
 - Documented physical-device testing on a Tecno Spark 30 (README, website, CONTRIBUTING and phone report form).
@@ -12,6 +42,11 @@ from its section here.
   ([issue #1](https://github.com/bananomonkey/peshka-android/issues/1)) and bug reports.
 - Removed the unsuccessful recognition screenshot `docs/images/game/02-dark-board.jpg`, blurred the third-party
   ad banners in `01-dark-multicapture.jpg` and `03-dark-opponent-turn.jpg`, and regenerated `action.png`.
+- Documented the new offline features (undo, save/resume, PDN export/import, draw detection) and the fair-play
+  reminder in the READMEs, website and FAQ; updated the "known limits" text accordingly.
+- Started a native-speaker translation review checklist with per-language tasks (`zh`, `es`, `pt`, `fr`, `de`,
+  `tr`; `ru` and `en` are the reference) — see [TRANSLATION_REVIEW.md](TRANSLATION_REVIEW.md) and language
+  issues #2–#7.
 
 ## 1.0.0 — 2026-12-19
 
