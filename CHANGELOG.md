@@ -24,11 +24,11 @@ from its section here.
 - Fair-play card in Settings and a fair-play note on the first-launch onboarding screen, localized in all
   8 languages: hints and auto-play against other people without their consent are unfair.
 
-### Privacy and screenshots
+### Banners and screenshots
 
-- Added `docs/tools/mask_privacy.py` to blur opponent nicknames, avatars and header text in the real-game
-  screenshots; masked `04-chat-arena-warm.jpg`, `05-chat-arena-hint.jpg`, `06-chat-arena-capture.jpg` and
-  `07-warm-opponent-turn.jpg`, and regenerated `action.png`.
+- Changed the banner accents (`docs/tools/render_banner.py`) from amber to blue `#2563EB`, matching the release
+  badge, and regenerated `docs/images/banner.png` and `docs/images/banner-ru.png`.
+- Restored the original unmasked real-game screenshots (`01`, `03`–`07`) and regenerated `action.png`.
 
 ### CI
 
@@ -40,8 +40,8 @@ from its section here.
 - Documented physical-device testing on a Tecno Spark 30 (README, website, CONTRIBUTING and phone report form).
 - Added a "Help the project" / «Помочь проекту» block with badges for phone reports, translations, open tasks
   ([issue #1](https://github.com/bananomonkey/peshka-android/issues/1)) and bug reports.
-- Removed the unsuccessful recognition screenshot `docs/images/game/02-dark-board.jpg`, blurred the third-party
-  ad banners in `01-dark-multicapture.jpg` and `03-dark-opponent-turn.jpg`, and regenerated `action.png`.
+- Removed the unsuccessful recognition screenshot `docs/images/game/02-dark-board.jpg` and regenerated
+  `action.png`.
 - Documented the new offline features (undo, save/resume, PDN export/import, draw detection) and the fair-play
   reminder in the READMEs, website and FAQ; updated the "known limits" text accordingly.
 - Started a native-speaker translation review checklist with per-language tasks (`zh`, `es`, `pt`, `fr`, `de`,

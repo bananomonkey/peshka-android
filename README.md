@@ -186,8 +186,7 @@ shown include earlier versions):
 | ![](docs/images/game/06-chat-arena-capture.jpg) | ![](docs/images/game/07-warm-opponent-turn.jpg) |
 | A king and an arrow on a warm board | Warm theme, opponent's turn — hints hidden |
 
-The screenshots above were taken on a phone. Opponent nicknames, avatars and header text in the 04–07 screenshots
-are blurred with `docs/tools/mask_privacy.py`. The app UI screenshots in this README were captured on an Android 11
+The screenshots above were taken on a phone. The app UI screenshots in this README were captured on an Android 11
 emulator; physical-device tests were done on a Tecno Spark 30 (see [Tested phones](#tested-phones)).
 
 ## Install and first run
@@ -310,7 +309,6 @@ Tools for the pictures in this repository:
 python3 docs/tools/render_banner.py    # docs/images/banner.png, banner-ru.png
 python3 docs/tools/render_screens.py   # docs/images/screens*.png
 python3 docs/tools/render_action.py    # docs/images/action.png
-python3 docs/tools/mask_privacy.py     # blur opponent names/avatars and header text in game screenshots
 python3 docs/tools/render_icon.py      # site icons
 python3 tool/generate_icon.py          # launcher icon
 ```

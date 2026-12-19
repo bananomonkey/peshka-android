@@ -189,9 +189,9 @@ Peshka. Это целая партия против встроенного Go-д
 | ![](docs/images/game/06-chat-arena-capture.jpg) | ![](docs/images/game/07-warm-opponent-turn.jpg) |
 | Дамка и стрелка на тёплой доске | Тёплая тема, ход соперника — подсказки скрыты |
 
-Скриншоты выше сделаны на телефоне. Ники, аватары соперников и заголовок на скриншотах 04–07 размыты скриптом
-`docs/tools/mask_privacy.py`. Скриншоты интерфейса в этом README сняты на эмуляторе Android 11; на физическом
-устройстве приложение проверено на Tecno Spark 30 (см. [Проверенные телефоны](#проверенные-телефоны)).
+Скриншоты выше сделаны на телефоне. Скриншоты интерфейса в этом README сняты на эмуляторе Android 11; на
+физическом устройстве приложение проверено на Tecno Spark 30 (см.
+[Проверенные телефоны](#проверенные-телефоны)).
 
 ## Установка и первый запуск
 
@@ -313,7 +313,6 @@ Linux-машине с прогретым кэшем зависимостей м�
 python3 docs/tools/render_banner.py    # docs/images/banner.png, banner-ru.png
 python3 docs/tools/render_screens.py   # docs/images/screens*.png
 python3 docs/tools/render_action.py    # docs/images/action.png
-python3 docs/tools/mask_privacy.py     # размыть ники/аватары соперников и заголовок на скриншотах партий
 python3 docs/tools/render_icon.py      # иконки сайта
 python3 tool/generate_icon.py          # иконка приложения
 ```

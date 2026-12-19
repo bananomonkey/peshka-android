@@ -20,7 +20,7 @@ BG = (14, 14, 17)
 TEXT = (242, 242, 244)
 MUTED = (170, 170, 180)
 DIM = (110, 110, 120)
-AMBER = (255, 179, 0)
+BLUE = (37, 99, 235)
 BORDER = (58, 58, 66)
 
 
@@ -114,10 +114,10 @@ def rotate_rgba(img, angle):
 def render(file, t):
     img = Image.new("RGB", (W, H), BG)
 
-    # Soft amber glow behind the phones.
+    # Soft blue glow behind the phones.
     glow = Image.new("RGB", (W, H), BG)
     g = ImageDraw.Draw(glow)
-    g.ellipse([790 * S, 20 * S, 1310 * S, 640 * S], fill=(92, 62, 12))
+    g.ellipse([790 * S, 20 * S, 1310 * S, 640 * S], fill=(18, 42, 96))
     glow = glow.filter(ImageFilter.GaussianBlur(130 * S))
     img = Image.blend(img, glow, 0.62)
 
@@ -130,7 +130,7 @@ def render(file, t):
             if (row + col) % 2 == 0:
                 x = W - (9 - col) * sq
                 y = H - (2 - row) * sq - 40 * S
-                bd.rectangle([x, y, x + sq - 1, y + sq - 1], fill=(255, 179, 0, 14))
+                bd.rectangle([x, y, x + sq - 1, y + sq - 1], fill=BLUE + (20,))
     img = Image.alpha_composite(img.convert("RGBA"), board).convert("RGB")
 
     d = ImageDraw.Draw(img)
@@ -139,7 +139,7 @@ def render(file, t):
     icon = Image.open(ICON).convert("RGBA").resize((92 * S, 92 * S), Image.LANCZOS)
     img.paste(icon, (72 * S, 74 * S), icon)
     d.text((184 * S, 72 * S), "Peshka", font=font("DejaVuSans-Bold.ttf", 62), fill=TEXT)
-    d.text((187 * S, 150 * S), t["kicker"], font=font("DejaVuSans-Bold.ttf", 14), fill=AMBER)
+    d.text((187 * S, 150 * S), t["kicker"], font=font("DejaVuSans-Bold.ttf", 14), fill=BLUE)
 
     max_w = 640
     title_font = font("DejaVuSans-Bold.ttf", 42)
@@ -156,7 +156,7 @@ def render(file, t):
         d.text((74 * S, y * S), line, font=font("DejaVuSans.ttf", 20), fill=MUTED)
         y += 32
 
-    d.text((74 * S, 512 * S), t["fact"], font=font("DejaVuSans-Bold.ttf", 19), fill=AMBER)
+    d.text((74 * S, 512 * S), t["fact"], font=font("DejaVuSans-Bold.ttf", 19), fill=BLUE)
     d.text((74 * S, 558 * S), t["note"], font=font("DejaVuSans.ttf", 16), fill=DIM)
 
     # ---- right: two overlapping phone mockups ----
