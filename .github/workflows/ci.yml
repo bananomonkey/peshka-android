@@ -50,10 +50,12 @@ jobs:
         with:
           channel: stable
           cache: true
-      - uses: android-actions/setup-android@v3
       - name: Run unit tests
         working-directory: android
-        run: ./gradlew :app:testDebugUnitTest
+        run: |
+          echo "sdk.dir=${ANDROID_HOME:-/usr/local/lib/android/sdk}" > local.properties
+          echo "flutter.sdk=$FLUTTER_ROOT" >> local.properties
+          ./gradlew :app:testDebugUnitTest --no-daemon
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
