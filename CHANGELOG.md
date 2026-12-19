@@ -3,6 +3,16 @@
 All notable changes to Peshka. Versions follow `versionName` in `pubspec.yaml`; each release's notes are taken
 from its section here.
 
+## Unreleased
+
+### Documentation
+
+- Documented physical-device testing on a Tecno Spark 30 (README, website, CONTRIBUTING and phone report form).
+- Added a "Help the project" / «Помочь проекту» block with badges for phone reports, translations, open tasks
+  ([issue #1](https://github.com/bananomonkey/peshka-android/issues/1)) and bug reports.
+- Removed the unsuccessful recognition screenshot `docs/images/game/02-dark-board.jpg`, blurred the third-party
+  ad banners in `01-dark-multicapture.jpg` and `03-dark-opponent-turn.jpg`, and regenerated `action.png`.
+
 ## 1.0.0 — 2026-12-19
 
 First public release of **Peshka**: on-device Russian draughts 8×8 analysis for draughts.io, a floating panel

@@ -77,7 +77,7 @@
         { "@type": "Question", "name": "Which draughts rules does it support?", "acceptedAnswer": { "@type": "Answer", "text": "Russian draughts 8×8: mandatory captures, men can capture backwards, multi-capture series, flying kings, promotion to king during a series with continuation, and no capturing the same piece twice." } },
         { "@type": "Question", "name": "Which languages does the interface support?", "acceptedAnswer": { "@type": "Answer", "text": "Russian, English, Spanish, Portuguese, French, German, Turkish and Simplified Chinese. The choice applies to the Flutter UI, the floating panel, the notification and native error messages." } },
         { "@type": "Question", "name": "How accurate is board recognition on draughts.io?", "acceptedAnswer": { "@type": "Answer", "text": "Peshka recognizes the board, men, kings and highlights on both classic dark and warm wooden themes, including Chat Arena boards. It was tested on 15 real phone screenshots and synthetic frames. If a theme is too different, it honestly says the position could not be recognized instead of guessing." } },
-        { "@type": "Question", "name": "Does auto-play work on a real phone?", "acceptedAnswer": { "@type": "Answer", "text": "Auto-play uses an optional Android accessibility service that taps only on your turn, uses exactly the first and last squares of the move path and recalculates coordinates from the latest detected board. The logic is covered by unit tests; the release was smoke-tested on an Android 11 emulator, and reports from physical phones are welcome." } }
+        { "@type": "Question", "name": "Does auto-play work on a real phone?", "acceptedAnswer": { "@type": "Answer", "text": "Auto-play uses an optional Android accessibility service that taps only on your turn, uses exactly the first and last squares of the move path and recalculates coordinates from the latest detected board. The logic is covered by unit tests; Peshka 1.0.0 was tested on a physical Tecno Spark 30 and smoke-tested on an Android 11 emulator, and reports from other phones are welcome." } }
       ]
     }
   ]
@@ -267,7 +267,7 @@
     <details><summary>Which rules are supported?</summary><p>Russian draughts 8×8: mandatory captures, men capture backwards, multi-capture series, flying kings, promotion to king during a series with continuation, and no capturing the same piece twice. International 10×10 and English draughts are not implemented.</p></details>
     <details><summary>Which languages does the interface support?</summary><p>Russian, English, Spanish, Portuguese, French, German, Turkish and Simplified Chinese. The language applies to the Flutter UI, the floating panel, the notification and native error messages.</p></details>
     <details><summary>How well does it recognise draughts.io boards?</summary><p>Peshka recognises boards, men, kings and highlights on classic dark and warm wooden themes, including Chat Arena boards. It is tested on 15 real phone screenshots and synthetic frames. If a theme is too different, Peshka honestly says the position could not be recognised instead of guessing; there is no manual calibration editor.</p></details>
-    <details><summary>Was it tested on a real phone?</summary><p>The release was installed and smoke-tested on an Android 11 emulator: onboarding, all tabs and screens, floating panel, <span class="glyph blue">↻</span> restart and stopping via <span class="glyph red">■</span> in English, Russian and Chinese. Recognition is covered by real phone screenshots. Permission flow, overlay and auto-play taps on physical phones still need reports from users — see the Phone report issue template.</p></details>
+    <details><summary>Was it tested on a real phone?</summary><p>Yes. Peshka 1.0.0 was tested on a physical Tecno Spark 30, and the release was also installed and smoke-tested on an Android 11 emulator: onboarding, all tabs and screens, floating panel, <span class="glyph blue">↻</span> restart and stopping via <span class="glyph red">■</span> in English, Russian and Chinese. Recognition is covered by real phone screenshots and 15 fixtures. Reports from other phones, themes and auto-play setups are welcome — see the Phone report issue template.</p></details>
     <details><summary>What are the known limits?</summary><p>No draw or repetition rules in the offline game yet; the release APK is signed with the standard Android debug key for sideloading, not for Google Play; and only Russian draughts 8×8 is supported.</p></details>
   </div>
 </section>
@@ -289,6 +289,19 @@ sha256sum Peshka-1.0.0.apk
 aapt2 dump permissions Peshka-1.0.0.apk</code></pre>
   </div>
 </section>
+
+<section id="help">
+  <div class="wrap">
+    <h2>Help the project</h2>
+    <p class="sub">Most of it needs no coding. Tell how Peshka works on your phone, help translate the interface or take one of the open tasks on GitHub. Peshka has been tested on a Tecno Spark 30; reports from other phones and draughts.io themes are welcome. The interface is translated into 8 languages, and more are welcome.</p>
+    <div class="support">
+      <a class="btn" href="https://github.com/bananomonkey/peshka-android/issues/new?template=phone_report.yml"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Test on your phone</a>
+      <a class="btn" href="https://github.com/bananomonkey/peshka-android/labels/translation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Translate the app</a>
+      <a class="btn" href="https://github.com/bananomonkey/peshka-android/issues/1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6.5h10M10 12h10M10 17.5h10M3.5 6.5l1.5 1.5 2.5-2.5M3.5 12l1.5 1.5 2.5-2.5M3.5 17.5 5 19l2.5-2.5"/></svg>Take a task</a>
+      <a class="btn" href="https://github.com/bananomonkey/peshka-android/issues/new?template=bug_report.yml"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M7 12H3.5M20.5 12H17M7 17H4M20 17h-3M9.5 7.5 8 4.5M14.5 7.5l1.5-3"/></svg>Report a bug</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -299,6 +312,7 @@ aapt2 dump permissions Peshka-1.0.0.apk</code></pre>
     <a href="https://github.com/bananomonkey/peshka-android/blob/main/CHANGELOG.md">Changelog</a>
     <a href="https://github.com/bananomonkey/peshka-android/blob/main/PRIVACY.md">Privacy</a>
     <a href="https://github.com/bananomonkey/peshka-android/issues">Issues</a>
+    <a href="#help">Help</a>
     <a href="ru/" hreflang="ru" lang="ru">Русская версия</a>
   </div>
 </footer>

@@ -167,16 +167,16 @@ Peshka. Это целая партия против встроенного Go-д
 
 | | |
 |---|---|
-| ![](docs/images/game/01-dark-multicapture.jpg) | ![](docs/images/game/02-dark-board.jpg) |
-| Мультизахват `g5 → e3 → c5` на тёмной теме | Распознавание доски при свёрнутой панели |
-| ![](docs/images/game/03-dark-opponent-turn.jpg) | ![](docs/images/game/04-chat-arena-warm.jpg) |
-| Ход соперника — подсказки скрыты | Тёплая деревянная тема Chat Arena, идёт распознавание |
-| ![](docs/images/game/05-chat-arena-hint.jpg) | ![](docs/images/game/06-chat-arena-capture.jpg) |
-| Рекомендация `b2 → c3` со стрелкой на тёплой доске | Дамка и стрелка на тёплой доске |
-| ![](docs/images/game/07-warm-opponent-turn.jpg) | |
+| ![](docs/images/game/01-dark-multicapture.jpg) | ![](docs/images/game/03-dark-opponent-turn.jpg) |
+| Мультизахват `g5 → e3 → c5` на тёмной теме | Ход соперника — подсказки скрыты |
+| ![](docs/images/game/04-chat-arena-warm.jpg) | ![](docs/images/game/05-chat-arena-hint.jpg) |
+| Тёплая деревянная тема Chat Arena, идёт распознавание | Рекомендация `b2 → c3` со стрелкой на тёплой доске |
+| ![](docs/images/game/06-chat-arena-capture.jpg) | ![](docs/images/game/07-warm-opponent-turn.jpg) |
+| Дамка и стрелка на тёплой доске | Тёплая тема, ход соперника — подсказки скрыты |
 
-Скриншоты выше сделаны на телефоне. Скриншоты интерфейса в этом README и smoke-тест релиза сделаны на
-эмуляторе Android 11; см. [Ограничения](#ограничения).
+Скриншоты выше сделаны на телефоне. Скриншоты интерфейса в этом README сняты на эмуляторе Android 11; на
+физическом устройстве приложение проверено на Tecno Spark 30 (см.
+[Проверенные телефоны](#проверенные-телефоны)).
 
 ## Установка и первый запуск
 
@@ -303,10 +303,11 @@ python3 tool/generate_icon.py          # иконка приложения
 
 ## Ограничения
 
-- **Проверено на эмуляторе, но пока не на физическом телефоне сопровождающего.** Релизный APK установлен и
-  проверен на эмуляторе Android 11 (API 30, x86_64): онбординг с 8 языками, 3 вкладки, все экраны и плавающая
-  панель на английском, русском и китайском, запуск захвата экрана, рестарт `↻` без падения и остановка через
-  `■`. Permission flow, оверлей и тапы автоигры на реальном устройстве ещё ждут проверки пользователями.
+- **Проверено на Tecno Spark 30 и на эмуляторе Android 11.** Peshka 1.0.0 проверена на физическом
+  Tecno Spark 30 (см. [Проверенные телефоны](#проверенные-телефоны)). Релизный APK также установлен и проверен на
+  эмуляторе Android 11 (API 30, x86_64): онбординг с 8 языками, 3 вкладки, все экраны и плавающая панель на
+  английском, русском и китайском, запуск захвата экрана, рестарт `↻` без падения и остановка через `■`. Отчёты с
+  других телефонов, тем и настроек автоигры приветствуются.
 - **Распознавание** проверено на 15 реальных скриншотах и синтетике, но темы draughts.io меняются; если тема
   или масштаб сильно отличаются, Peshka честно сообщает, что позиция не распознана, а не угадывает. Ручной
   калибровки и редактора позиции больше нет.
@@ -317,11 +318,40 @@ python3 tool/generate_icon.py          # иконка приложения
 - **Нет разрешения `INTERNET`** — значит, нет и онлайн-таблицы лидеров, облачной синхронизации или проверки
   обновлений внутри приложения.
 
+## Проверенные телефоны
+
+| Телефон | Что проверялось |
+|---|---|
+| Tecno Spark 30 | Peshka 1.0.0 на физическом телефоне |
+
+Скриншоты интерфейса в этом README и smoke-тест релиза (онбординг, вкладки, плавающая панель, рестарт `↻` и
+остановка `■`) сделаны на эмуляторе Android 11 (API 30, x86_64); распознавание проверено на реальных
+скриншотах с телефона и 15 фикстурах.
+
+Попробовали на другом телефоне? Пришлите [отчёт о телефоне](https://github.com/bananomonkey/peshka-android/issues/new?template=phone_report.yml), «всё работает» — тоже полезный ответ.
+
+## Помочь проекту
+
+<p align="center">
+  <a href="https://github.com/bananomonkey/peshka-android/issues/new?template=phone_report.yml"><img alt="Проверить на своём телефоне" src="https://img.shields.io/badge/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D1%81%D0%B2%D0%BE%D1%91%D0%BC%20%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%D0%B5-46D778?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/bananomonkey/peshka-android/labels/translation"><img alt="Перевести приложение" src="https://img.shields.io/badge/%D0%9F%D0%B5%D1%80%D0%B5%D0%B2%D0%B5%D1%81%D1%82%D0%B8%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-FFB020?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/bananomonkey/peshka-android/issues/1"><img alt="Взять задачу" src="https://img.shields.io/badge/%D0%92%D0%B7%D1%8F%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83-9F7AEA?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/bananomonkey/peshka-android/issues/new?template=bug_report.yml"><img alt="Сообщить об ошибке" src="https://img.shields.io/badge/%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B5-FF5A5A?style=for-the-badge" height="32"></a>
+</p>
+
+Открытые задачи собраны в [issue #1](https://github.com/bananomonkey/peshka-android/issues/1). Как собрать и
+перевести приложение и как устроен код, написано в [CONTRIBUTING.md](CONTRIBUTING.md), а об уязвимостях
+сообщайте, как сказано в [SECURITY.md](SECURITY.md). Peshka бесплатная, платной версии и рекламы нет. Если она
+помогает вам в игре, звезда на GitHub или отчёт о телефоне помогут другим игрокам в шашки её найти.
+
 ## Участие
 
 Сообщения об ошибках, отчёты о телефонах, переводы и pull request'ы приветствуются — см.
-[CONTRIBUTING.md](CONTRIBUTING.md) и шаблоны issue. Если Peshka помогает вам в игре, звезда на GitHub поможет
-другим игрокам в шашки её найти.
+[CONTRIBUTING.md](CONTRIBUTING.md) и шаблоны issue. Открытые задачи перечислены в
+[issue #1](https://github.com/bananomonkey/peshka-android/issues/1).
 
 ## Лицензия
 

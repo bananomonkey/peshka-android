@@ -9,8 +9,8 @@ You can write in English or Russian.
   A screenshot of the board and of the floating panel helps a lot with recognition problems. If you can, attach
   a full-screen screenshot of the position (even if recognition failed) — it can become a regression fixture.
 - **Phone report** — tell which phone, Android version and draughts.io theme you use and whether the panel,
-  arrow and auto-play worked. Reports from a physical phone are especially valuable: see
-  [README → Limits](README.md#limits).
+  arrow and auto-play worked. Peshka has been tested on a Tecno Spark 30; reports from other phones are especially
+  valuable — see [README → Tested phones](README.md#tested-phones).
 - **Translations** — open the Translation template. The interface is in 8 languages: `ru`, `en`, `es`, `pt`, `fr`,
   `de`, `tr`, `zh`. UI strings live in `lib/i18n/strings.dart`, native strings in
   `android/app/src/main/kotlin/io/checkersai/checkers_ai/NativeStrings.kt`, and accessibility service strings in
@@ -50,7 +50,9 @@ cd .. && dart analyze lib test && flutter test
 
 ## Good first tasks
 
-- Try Peshka on a physical phone and fill the Phone report form.
+Open tasks are collected in [issue #1](https://github.com/bananomonkey/peshka-android/issues/1). A few starters:
+
+- Try Peshka on another physical phone (it has been tested on a Tecno Spark 30) and fill the Phone report form.
 - Add screenshots or a theme report for draughts.io boards that are not recognised well.
 - Improve a translation or review the Chinese (zh) strings as a native speaker.
 - Add unit tests for corner cases in `PositionModel`, `AnalysisLogic` or the Go engine.

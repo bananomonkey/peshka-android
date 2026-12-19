@@ -63,6 +63,7 @@ h1 { font-size: clamp(34px, 4.8vw, 52px); line-height: 1.08; margin: 0 0 18px; l
 .btn.primary { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
 .btn.primary:hover { background: #ffc04d; }
 .meta { color: var(--dim); font-size: 14px; margin: 0; }
+.support { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 .phone {
   justify-self: center; width: min(300px, 76vw); border-radius: 30px; border: 2px solid var(--line);
   box-shadow: 0 0 90px rgba(255, 179, 0, .14), 0 10px 30px rgba(0, 0, 0, .6);

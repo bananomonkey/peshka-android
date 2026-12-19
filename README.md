@@ -165,16 +165,15 @@ shown include earlier versions):
 
 | | |
 |---|---|
-| ![](docs/images/game/01-dark-multicapture.jpg) | ![](docs/images/game/02-dark-board.jpg) |
-| Multi-capture `g5 → e3 → c5` on the dark theme | Board recognition while the panel is collapsed |
-| ![](docs/images/game/03-dark-opponent-turn.jpg) | ![](docs/images/game/04-chat-arena-warm.jpg) |
-| Opponent's turn — hints hidden | Warm Chat Arena wooden theme, recognition in progress |
-| ![](docs/images/game/05-chat-arena-hint.jpg) | ![](docs/images/game/06-chat-arena-capture.jpg) |
-| Recommended `b2 → c3` with arrow on a warm board | A king and an arrow on a warm board |
-| ![](docs/images/game/07-warm-opponent-turn.jpg) | |
+| ![](docs/images/game/01-dark-multicapture.jpg) | ![](docs/images/game/03-dark-opponent-turn.jpg) |
+| Multi-capture `g5 → e3 → c5` on the dark theme | Opponent's turn — hints hidden |
+| ![](docs/images/game/04-chat-arena-warm.jpg) | ![](docs/images/game/05-chat-arena-hint.jpg) |
+| Warm Chat Arena wooden theme, recognition in progress | Recommended `b2 → c3` with arrow on a warm board |
+| ![](docs/images/game/06-chat-arena-capture.jpg) | ![](docs/images/game/07-warm-opponent-turn.jpg) |
+| A king and an arrow on a warm board | Warm theme, opponent's turn — hints hidden |
 
-The screenshots above were taken on a phone. The app UI screenshots in this README and the release smoke test
-were taken on an Android 11 emulator; see [Limits](#limits).
+The screenshots above were taken on a phone. The app UI screenshots in this README were captured on an Android 11
+emulator; physical-device tests were done on a Tecno Spark 30 (see [Tested phones](#tested-phones)).
 
 ## Install and first run
 
@@ -301,11 +300,11 @@ python3 tool/generate_icon.py          # launcher icon
 
 ## Limits
 
-- **Tested on an emulator, not yet on a physical phone by the maintainer.** The release APK was installed and
-  smoke-tested on an Android 11 (API 30) x86_64 emulator: onboarding with 8 languages, 3 tabs, all screens and
-  the floating panel in English, Russian and Chinese, start of screen capture, `↻` restart without crashing
-  and stopping via `■`. The permission flow, overlay and auto-play taps on a real device still need to be
-  verified by users.
+- **Tested on a Tecno Spark 30 and on an Android 11 emulator.** Peshka 1.0.0 was tested on a physical
+  Tecno Spark 30 (see [Tested phones](#tested-phones)). The release APK was also installed and smoke-tested on
+  an Android 11 (API 30) x86_64 emulator: onboarding with 8 languages, 3 tabs, all screens and the floating panel
+  in English, Russian and Chinese, start of screen capture, `↻` restart without crashing and stopping via `■`.
+  Reports from other phones, themes and auto-play setups are welcome.
 - **Recognition** is covered by 15 real screenshots and synthetic frames, but draughts.io themes keep changing;
   if a theme or scale is very different, Peshka honestly reports that the position could not be recognised
   instead of guessing. There is no manual calibration or position editor any more.
@@ -315,10 +314,39 @@ python3 tool/generate_icon.py          # launcher icon
 - Only **Russian draughts 8×8** is supported; international 10×10 and English draughts are not implemented.
 - **No internet permission** also means there is no online leaderboard, cloud sync or in-app update checker.
 
+## Tested phones
+
+| Phone | What was tested |
+|---|---|
+| Tecno Spark 30 | Peshka 1.0.0 on a physical phone |
+
+The UI screenshots in this README and the release smoke test (onboarding, tabs, floating panel, `↻` restart and
+`■` stop) were made on an Android 11 (API 30) x86_64 emulator; recognition is covered by real phone screenshots
+and 15 fixtures.
+
+Tried another phone? Send a [phone report](https://github.com/bananomonkey/peshka-android/issues/new?template=phone_report.yml); "everything works" helps too.
+
+## Help the project
+
+<p align="center">
+  <a href="https://github.com/bananomonkey/peshka-android/issues/new?template=phone_report.yml"><img alt="Test on your phone" src="https://img.shields.io/badge/Test%20on%20your%20phone-46D778?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/bananomonkey/peshka-android/labels/translation"><img alt="Translate the app" src="https://img.shields.io/badge/Translate%20the%20app-FFB020?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/bananomonkey/peshka-android/issues/1"><img alt="Take a task" src="https://img.shields.io/badge/Take%20a%20task-9F7AEA?style=for-the-badge" height="32"></a>
+  &nbsp;
+  <a href="https://github.com/bananomonkey/peshka-android/issues/new?template=bug_report.yml"><img alt="Report a bug" src="https://img.shields.io/badge/Report%20a%20bug-FF5A5A?style=for-the-badge" height="32"></a>
+</p>
+
+Open tasks are in [issue #1](https://github.com/bananomonkey/peshka-android/issues/1); building, translating and
+the code are in [CONTRIBUTING.md](CONTRIBUTING.md), and security reports go as in [SECURITY.md](SECURITY.md).
+Peshka is free, with no paid version or ads. If it helps your game, a star on GitHub or a phone report helps
+other draughts players find it.
+
 ## Contributing
 
 Bug reports, phone reports, translations and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md)
-and the issue templates. If Peshka saves you a game, a star on GitHub helps other draughts players find it.
+and the issue templates. Open tasks are listed in [issue #1](https://github.com/bananomonkey/peshka-android/issues/1).
 
 ## License
 
