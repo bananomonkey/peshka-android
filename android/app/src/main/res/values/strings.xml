@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">Peshka — автоигра</string>
+    <string name="accessibility_service_description">Автоигра Peshka: тапает по клеткам доски ход, который бот рекомендует для вашей стороны. Работает только при включённой автоигре и не нажимает в самом приложении Peshka.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">Peshka — 自动对局</string>
+    <string name="accessibility_service_description">Peshka 自动对局会按照机器人推荐为你方点击棋盘格走出该步。仅在开启自动对局时生效，且绝不会在 Peshka 应用内点击。</string>
+</resources>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peshka: анализ русских шашек 8×8 для draughts.io (офлайн, открытый код)</title>
+<meta name="description" content="Peshka — бесплатное Android-приложение с открытым кодом: распознаёт доску русских шашек 8×8 на draughts.io, находит лучший ход встроенным Go-движком и показывает его в плавающей панели и стрелкой. Работает на устройстве, без разрешения INTERNET.">
+<link rel="canonical" href="https://bananomonkey.github.io/peshka-android/ru/">
+<link rel="alternate" hreflang="en" href="https://bananomonkey.github.io/peshka-android/">
+<link rel="alternate" hreflang="ru" href="https://bananomonkey.github.io/peshka-android/ru/">
+<link rel="alternate" hreflang="x-default" href="https://bananomonkey.github.io/peshka-android/">
+<meta name="theme-color" content="#0e0e11">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peshka">
+<meta property="og:title" content="Peshka: анализ русских шашек поверх draughts.io">
+<meta property="og:description" content="Распознаёт доску, находит лучший ход встроенным движком и показывает его в плавающей панели и стрелкой. На устройстве, без разрешения INTERNET, бесплатно и с открытым кодом.">
+<meta property="og:url" content="https://bananomonkey.github.io/peshka-android/ru/">
+<meta property="og:image" content="https://bananomonkey.github.io/peshka-android/images/banner-ru.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Peshka: анализ русских шашек поверх draughts.io">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Peshka",
+      "alternateName": ["Пешка", "Peshka — анализ русских шашек"],
+      "description": "Бесплатное Android-приложение с открытым кодом для анализа партий в русские шашки 8×8 на draughts.io. Распознаёт доску, фигуры и очередь хода на устройстве, ищет лучший ход встроенным Go-движком и показывает его в плавающей панели и стрелкой. Есть офлайн-игра против движка и опциональная автоигра.",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Помощник для настольных игр",
+      "operatingSystem": "Android 8.0+",
+      "softwareVersion": "1.0.0",
+      "datePublished": "2026-12-19",
+      "inLanguage": ["ru", "en", "es", "pt", "fr", "de", "tr", "zh"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "downloadUrl": "https://github.com/bananomonkey/peshka-android/releases/latest",
+      "fileSize": "54.6 MiB",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "image": "https://bananomonkey.github.io/peshka-android/images/banner-ru.png",
+      "screenshot": [
+        "https://bananomonkey.github.io/peshka-android/images/screens/ru/1-analysis.png",
+        "https://bananomonkey.github.io/peshka-android/images/screens/ru/2-game.png",
+        "https://bananomonkey.github.io/peshka-android/images/screens/ru/3-settings.png",
+        "https://bananomonkey.github.io/peshka-android/images/screens/ru/4-panel-buttons.png"
+      ],
+      "featureList": [
+        "Правила русских шашек 8×8: обязательное взятие, взятие простой назад, серийные взятия, дальнобойная дамка, превращение по ходу серии",
+        "Распознавание доски, фигур и подсветок на устройстве на Kotlin без ML-моделей, OpenCV и сети",
+        "Встроенный Go-движок с PVS-поиском, транспозиционной таблицей, quiescence и позиционной оценкой",
+        "Плавающая панель с кнопками перетаскивания, сворачивания, смены хода, открытия приложения, рестарта распознавания и остановки",
+        "Полупрозрачная стрелка рекомендованного хода и всех обязательных взятий",
+        "Подсказки скрыты на ходу соперника",
+        "Опциональная автоигра через службу специальных возможностей только за вашу сторону",
+        "Офлайн-игра против движка на собственной доске с тремя уровнями",
+        "8 языков интерфейса, включая русский, английский и китайский",
+        "Нет разрешения INTERNET, рекламы, аккаунтов и аналитики"
+      ],
+      "author": { "@type": "Person", "name": "bananomonkey", "url": "https://github.com/bananomonkey" },
+      "sameAs": ["https://github.com/bananomonkey/peshka-android"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Peshka бесплатная и с открытым кодом?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Peshka — свободное ПО под GPL-3.0, без рекламы, аккаунтов и платных функций. APK и исходники доступны на GitHub." } },
+        { "@type": "Question", "name": "Peshka работает офлайн и запрашивает ли интернет?", "acceptedAnswer": { "@type": "Answer", "text": "Да, приложение полностью работает офлайн. Релизный APK вообще не запрашивает разрешение INTERNET: распознавание, Go-движок, панель и офлайн-игра выполняются на телефоне." } },
+        { "@type": "Question", "name": "Зачем нужна офлайн-игра, если бот не видит draughts.io?", "acceptedAnswer": { "@type": "Answer", "text": "Офлайн-игра — это полноценная партия против встроенного движка на собственной доске внутри Peshka. Это тренировка и разбор позиций на том же движке, альтернатива без draughts.io и захвата экрана, запасной режим при недоступном распознавании и демонстрация автоигры без службы специальных возможностей: бот локально применяет и ваш ход, и ответ соперника." } },
+        { "@type": "Question", "name": "Какие правила шашек поддерживаются?", "acceptedAnswer": { "@type": "Answer", "text": "Русские шашки 8×8: обязательное взятие, взятие простой назад, серийные взятия, дальнобойная дамка, превращение в дамку по ходу серии с продолжением и запрет повторного взятия одной фигуры." } },
+        { "@type": "Question", "name": "На каких языках работает интерфейс?", "acceptedAnswer": { "@type": "Answer", "text": "Русский, английский, испанский, португальский, французский, немецкий, турецкий и упрощённый китайский. Выбор действует для Flutter-интерфейса, плавающей панели, уведомления и системных сообщений об ошибках." } },
+        { "@type": "Question", "name": "Насколько точно распознаётся доска на draughts.io?", "acceptedAnswer": { "@type": "Answer", "text": "Peshka распознаёт доску, простых, дамок и подсветки на классической тёмной и тёплой деревянной темах, включая доски Chat Arena. Проверка шла на 15 реальных скриншотах с телефона и синтетических кадрах. Если тема сильно отличается, приложение честно сообщает, что позиция не распознана, а не угадывает." } },
+        { "@type": "Question", "name": "Работает ли автоигра на реальном телефоне?", "acceptedAnswer": { "@type": "Answer", "text": "Автоигра использует необязательную службу специальных возможностей Android: она нажимает только на вашем ходу, ровно по первой и последней клетке пути хода, и пересчитывает координаты по последней найденной рамке доски. Логика покрыта юнит-тестами; релиз проверен на эмуляторе Android 11, а отчёты с реальных телефонов приветствуются." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../icon-192.png" alt="" width="32" height="32">Peshka</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#features">Возможности</a>
+      <a href="#how">Как работает</a>
+      <a href="#panel">Панель</a>
+      <a href="#offline">Офлайн-игра</a>
+      <a href="#privacy">Приватность</a>
+      <a href="#faq">Вопросы</a>
+      <a class="github" href="https://github.com/bananomonkey/peshka-android">GitHub</a>
+      <a class="lang" href="../" hreflang="en" lang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Анализ русских шашек поверх draughts.io</h1>
+      <p class="lead"><b>Peshka</b> — бесплатное Android-приложение, которое читает доску русских шашек 8×8 с экрана, находит лучший ход встроенным Go-движком и показывает его в плавающей панели и стрелкой. Всё работает на телефоне — в APK <b>нет разрешения на интернет</b>.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/bananomonkey/peshka-android/releases/latest"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Скачать APK</a>
+        <a class="btn" href="https://github.com/bananomonkey/peshka-android">Исходники на GitHub</a>
+      </div>
+      <p class="meta">Версия 1.0.0 для Android 8.0+ · 54,6 МиБ · arm64-v8a, armeabi-v7a, x86_64 · GPL-3.0 · 8 языков интерфейса</p>
+    </div>
+    <img class="phone" src="../images/screens/ru/2-game.png" width="1080" height="2280" alt="Офлайн-игра Peshka против встроенного движка на доске русских шашек 8×8" fetchpriority="high">
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Всё для партии в русские шашки</h2>
+    <p class="sub">Создано для draughts.io, но так же полезно для тренировки: распознавание, настоящий движок и честные подсказки, которые не показываются на ходу соперника.</p>
+    <div class="grid">
+      <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><h3>Распознавание на устройстве</h3><p>Находит доску 8×8, уточняет сетку и различает пустые клетки, белых и чёрных простых и дамок — на Kotlin, без ML-моделей, OpenCV и сети.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3.5 2M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span><h3>Настоящий движок шашек</h3><p>Go-форк KapaSique/checkers-solver: PVS-поиск, итеративное углубление, транспозиционная таблица, LMR, quiescence с обязательными взятиями и позиционная оценка. Всегда возвращает легальный ход.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 19 19 5M11 5h8v8"/><circle cx="6" cy="6" r="2.5"/></svg></span><h3>Стрелка для каждого взятия</h3><p>Рекомендованный ход рисуется полупрозрачной стрелкой поверх игры. При нескольких обязательных взятиях лучшее выделяется ярко, а автоигра делает ровно два тапа — по первой и последней клетке пути.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 7h5M9.5 10.5h5M9.5 14h3"/></svg></span><h3>Плавающая панель</h3><p>Статус, ваша сторона, очередь хода, рекомендация, оценка и глубина. Перетаскивается за заголовок, сворачивается, переключает ход и быстро перезапускает распознавание кнопкой <span class="glyph">↻</span>.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg></span><h3>Подсказки только на вашем ходу</h3><p>Пока думает соперник, рекомендация, стрелки и альтернативные взятия скрыты. Очередь хода переживает сбои распознавания и тёплые деревянные темы.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M12 15v2.5"/></svg></span><h3>Приватность по умолчанию</h3><p>Нет разрешения на интернет, аккаунтов, рекламы и аналитики. Кадры экрана обрабатываются в памяти и никуда не сохраняются и не передаются. Исходный код открыт под GPL-3.0.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="action">
+  <div class="wrap">
+    <h2>Peshka в игре</h2>
+    <p class="sub">Реальные партии на draughts.io, поверх которых работает Peshka: мультизахват на тёмной теме, подсказка на тёплой доске Chat Arena, дамки с розовой подсветкой взятия и скрытые подсказки на ходу соперника.</p>
+    <img class="shot tight" src="../images/action.png" width="1156" height="645" alt="Плавающая панель и стрелка Peshka поверх draughts.io на тёмной и тёплой деревянной досках" loading="lazy">
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Как это работает</h2>
+    <p class="sub">Четыре шага от установки APK до рекомендации поверх вашей партии.</p>
+    <div class="steps">
+      <div class="step"><h3>Установите и выберите язык</h3><p>Скачайте APK, откройте его и выберите один из 8 языков интерфейса при первом запуске.</p></div>
+      <div class="step"><h3>Запустите анализ</h3><p>Разрешите уведомления, показ поверх других окон и захват экрана. Появятся плавающая панель и стрелка.</p></div>
+      <div class="step"><h3>Играйте на draughts.io</h3><p>Откройте игру. Peshka распознаёт доску и показывает рекомендованный ход на вашем ходу.</p></div>
+      <div class="step"><h3>Всё под контролем</h3><p>На ходу соперника подсказки скрыты. Сбилось? Нажмите <span class="glyph">↻</span>, чтобы перезапустить распознавание; <span class="glyph">■</span> — остановить анализ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="panel">
+  <div class="wrap">
+    <h2>Плавающая панель</h2>
+    <p class="sub">Шесть кнопок в заголовке — все объяснены в приложении: Настройки → Кнопки плавающей панели.</p>
+    <div class="split">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Значок</th><th>Кнопка</th><th>Что делает</th></tr></thead>
+          <tbody>
+            <tr><td><span class="glyph">⋮⋮</span></td><td><b>Перетащить панель</b></td><td>Передвигает панель по экрану.</td></tr>
+            <tr><td><span class="glyph">▾ / ▸</span></td><td><b>Свернуть или развернуть</b></td><td>Сворачивает панель до заголовка или раскрывает обратно.</td></tr>
+            <tr><td><span class="glyph">⇄</span></td><td><b>Переключить очередь хода</b></td><td>Ручное переключение хода; рекомендация пересчитывается сразу.</td></tr>
+            <tr><td><span class="glyph">↗</span></td><td><b>Открыть Peshka</b></td><td>Выводит приложение Peshka на передний план.</td></tr>
+            <tr><td><span class="glyph blue">↻</span></td><td><b>Перезапустить распознавание</b></td><td>Сбрасывает ожидающие и неясные кадры и заново ищет стабильную доску, не останавливая захват экрана.</td></tr>
+            <tr><td><span class="glyph red">■</span></td><td><b>Остановить анализ</b></td><td>Останавливает службу и убирает панель со стрелкой.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img class="shot" src="../images/screens/ru/4-panel-buttons.png" width="1080" height="2280" alt="Экран настроек Peshka с легендой кнопок плавающей панели" loading="lazy">
+        <figcaption>Настройки → Кнопки плавающей панели объясняют каждый значок теми же символами, что и в панели.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="turn">
+  <div class="wrap">
+    <h2>Почему очередь хода надёжна</h2>
+    <p class="sub">Два сложных случая, на которых спотыкаются наивные экранные анализаторы, и как Peshka их решает.</p>
+    <div class="grid two">
+      <div class="card"><h3>Тёплые деревянные темы</h3><p>На тёплой доске серые клетки могут обозначать ход, предложенный стороне, которая сейчас ходит, а не только что сделанный ход. Peshka определяет очередь по легальному переходу из последней принятой позиции — легальный ход всегда важнее серой подсветки.</p></div>
+      <div class="card"><h3>Длинные сбои</h3><p>Последняя принятая позиция, её подпись и очередь хранятся отдельно от краткоживущего стабильного снимка. Они переживают перерисовку оверлея, анимации и мигание HUD, поэтому очередь не теряется после нескольких неясных кадров.</p></div>
+    </div>
+    <div class="callout" style="margin-top:16px">
+      <h3>Быстрый рестарт <span class="glyph blue">↻</span></h3>
+      <p>Если распознавание всё же сбилось, одно нажатие <span class="glyph blue">↻</span> в панели сбрасывает незавершённую историю и заново запускает поиск стабильной доски. MediaProjection и foreground-служба продолжают работать — не нужно заново выдавать разрешения и прерывать партию.</p>
+    </div>
+  </div>
+</section>
+
+<section id="offline">
+  <div class="wrap">
+    <h2>Офлайн-игра — и зачем она нужна</h2>
+    <p class="sub">Бот не видит внешнюю доску draughts.io, поэтому вкладка «Игра» даёт собственную полноценную доску внутри Peshka.</p>
+    <div class="split flip">
+      <figure class="figure">
+        <img class="shot" src="../images/screens/ru/2-game.png" width="1080" height="2280" alt="Вкладка офлайн-игры с выбором стороны, тремя уровнями бота и доской" loading="lazy">
+      </figure>
+      <div>
+        <div class="card">
+          <h3>Целая партия на том же движке</h3>
+          <p>Выберите белых или чёрных и один из трёх уровней — «Быстро», «Стандарт» или «Сильно». Ходите тапом по шашке и клетке; чипы ходов помогают выбрать вариант при нескольких взятиях; журнал партии хранит нотацию. Отвечает тот же движок, что даёт подсказки.</p>
+        </div>
+        <div class="card">
+          <h3>Четыре причины ей пользоваться</h3>
+          <ul>
+            <li><b>Тренировка:</b> разбор позиций и игра против движка на собственной доске.</li>
+            <li><b>Альтернатива:</b> партия без draughts.io, захвата экрана и разрешений специальных возможностей.</li>
+            <li><b>Запасной режим:</b> если захват экрана или распознавание недоступны, можно продолжать играть.</li>
+            <li><b>Демонстрация автоигры:</b> при включённой автоигре бот локально применяет и ваш рекомендованный ход, и ответ соперника — без AccessibilityService.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="autoplay">
+  <div class="wrap">
+    <h2>Автоигра на draughts.io (по желанию)</h2>
+    <p class="sub">По умолчанию выключена, всё под вашим контролем.</p>
+    <ul class="checks">
+      <li><b>Только на вашем ходу.</b> Бот нажимает, только когда ход за вашей стороной и позиция стабильна. На ходу соперника он ничего не делает.</li>
+      <li><b>Ровно два тапа при мультизахвате.</b> Нажимает первую клетку пути хода и последнюю — <code>[path.first(), path.last()]</code>, — никогда не промежуточные.</li>
+      <li><b>Координаты следуют за доской.</b> Позиции тапов пересчитываются по последней найденной рамке доски, поэтому сдвиг или изменение размера игрового окна не сбивает нажатия.</li>
+      <li><b>Никогда внутри Peshka.</b> Пока само приложение Peshka на переднем плане, служба специальных возможностей не нажимает.</li>
+      <li><b>Минимальный доступ.</b> Служба читает только имя пакета активного окна, чтобы знать, когда Peshka впереди, и выполняет нажатия. Текст и содержимое окон она не читает и не сохраняет.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>Экраны</h2>
+    <p class="sub">Анализ, игра и настройки по-русски. Приложение полностью переведено на 8 языков, включая русский и упрощённый китайский.</p>
+    <img class="shot tight" src="../images/screens-ru.png" width="1404" height="729" alt="Экраны Peshka: вкладка «Анализ», офлайн-игра, настройки и легенда кнопок плавающей панели" loading="lazy">
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>Приватность и разрешения</h2>
+    <p class="sub">У Peshka нет серверов, аккаунтов, рекламы и аналитики, а релизный APK не запрашивает разрешение <code>INTERNET</code>. Это можно проверить командой <code>aapt2 dump permissions Peshka-1.0.0.apk</code>.</p>
+    <div class="grid two">
+      <div class="card"><h3>Захват экрана</h3><p>Android каждый раз спрашивает подтверждение и показывает уведомление foreground-службы. Кадры обрабатываются в памяти только для распознавания и никогда не записываются на диск и не передаются. Пока Peshka на переднем плане, анализ приостанавливается.</p></div>
+      <div class="card"><h3>Показ поверх других окон</h3><p>Нужен для плавающей панели и стрелки поверх игры. Доступа к содержимому экрана не даёт.</p></div>
+      <div class="card"><h3>Служба специальных возможностей (опционально)</h3><p>Только нажимает по рекомендованным ходам на вашем ходу. Читает имя пакета активного окна, чтобы не нажимать внутри Peshka; текст и содержимое экрана не читает. По умолчанию выключена.</p></div>
+      <div class="card"><h3>Ваши данные</h3><p>Настройки и последние распознанные позиции хранятся в закрытом хранилище приложения на телефоне. Нет облачной синхронизации, телеметрии и отчётов о падениях.</p></div>
+    </div>
+    <p class="meta" style="margin-top:18px">Полная <a href="https://github.com/bananomonkey/peshka-android/blob/main/PRIVACY.md">политика конфиденциальности</a> (на английском и русском).</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Вопросы и ответы</h2>
+    <p class="sub">Коротко; подробности — в <a href="https://github.com/bananomonkey/peshka-android/blob/main/README.ru.md">README</a>.</p>
+    <details open><summary>Peshka бесплатная и с открытым кодом?</summary><p>Да. Peshka — свободное ПО под GPL-3.0, без рекламы, аккаунтов и платных функций. Исходники и APK — на GitHub.</p></details>
+    <details><summary>Работает ли она офлайн? Есть ли разрешение на интернет?</summary><p>Да, приложение полностью работает офлайн, а релизный APK вообще не запрашивает разрешение <code>INTERNET</code>. Распознавание, движок, панель и офлайн-игра выполняются на телефоне.</p></details>
+    <details><summary>Зачем нужна офлайн-игра, если бот не видит draughts.io?</summary><p>Офлайн-игра — это полноценная партия против встроенного движка на собственной доске внутри Peshka. Это тренировка и разбор позиций на том же движке, альтернатива без draughts.io и захвата экрана, запасной режим при недоступном распознавании и демонстрация автоигры без службы специальных возможностей: бот локально применяет и ваш ход, и ответ соперника.</p></details>
+    <details><summary>Какие правила поддерживаются?</summary><p>Русские шашки 8×8: обязательное взятие, взятие простой назад, серийные взятия, дальнобойная дамка, превращение в дамку по ходу серии с продолжением и запрет повторного взятия одной фигуры. Международные 10×10 и английские шашки не реализованы.</p></details>
+    <details><summary>На каких языках работает интерфейс?</summary><p>Русский, английский, испанский, португальский, французский, немецкий, турецкий и упрощённый китайский. Язык применяется к Flutter-интерфейсу, плавающей панели, уведомлению и системным сообщениям об ошибках.</p></details>
+    <details><summary>Насколько хорошо распознаются доски draughts.io?</summary><p>Peshka распознаёт доски, простых, дамок и подсветки на классической тёмной и тёплой деревянной темах, включая Chat Arena. Проверка — 15 реальных скриншотов с телефона и синтетические кадры. Если тема сильно отличается, приложение честно сообщает, что позиция не распознана, а не угадывает; ручного редактора калибровки больше нет.</p></details>
+    <details><summary>Проверялось ли на реальном телефоне?</summary><p>Релиз установлен и проверен на эмуляторе Android 11: онбординг, все вкладки и экраны, плавающая панель, рестарт <span class="glyph blue">↻</span> и остановка через <span class="glyph red">■</span> на английском, русском и китайском. Распознавание проверено на реальных скриншотах с телефона. Permission flow, оверлей и тапы автоигры на физических телефонах ещё ждут отчётов пользователей — см. шаблон Phone report.</p></details>
+    <details><summary>Какие есть ограничения?</summary><p>В офлайн-игре пока нет правил ничьей и повторов; релизный APK подписан стандартным отладочным ключом Android для ручной установки, а не для Google Play; поддерживаются только русские шашки 8×8.</p></details>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Скачать Peshka 1.0.0</h2>
+    <p class="sub">Android 8.0+ (API 26), 54,6 МиБ, для arm64-v8a, armeabi-v7a и x86_64. Установка вручную; разрешите установку из браузера или файлового менеджера, если Android спросит.</p>
+    <div class="download-box">
+      <div>
+        <p><b style="color:var(--text)">Peshka-1.0.0.apk</b> · 57 233 101 байт</p>
+        <p class="hash">SHA-256: f1fea95a0c8c54026903653dce3bb312e6f28264d8c7bd72a3641f61da99fa38</p>
+      </div>
+      <a class="btn primary" href="https://github.com/bananomonkey/peshka-android/releases/download/v1.0.0/Peshka-1.0.0.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Скачать APK</a>
+    </div>
+    <pre><code># проверить скачанный файл
+sha256sum Peshka-1.0.0.apk
+# убедиться, что разрешения INTERNET нет
+aapt2 dump permissions Peshka-1.0.0.apk</code></pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Peshka 1.0.0 · GPL-3.0 · не связано с draughts.io</span>
+    <a href="https://github.com/bananomonkey/peshka-android">GitHub</a>
+    <a href="https://github.com/bananomonkey/peshka-android/blob/main/README.ru.md">README</a>
+    <a href="https://github.com/bananomonkey/peshka-android/blob/main/CHANGELOG.md">Изменения</a>
+    <a href="https://github.com/bananomonkey/peshka-android/blob/main/PRIVACY.md">Приватность</a>
+    <a href="https://github.com/bananomonkey/peshka-android/issues">Ошибки</a>
+    <a href="../" hreflang="en" lang="en">English version</a>
+  </div>
+</footer>
+</body>
+</html>

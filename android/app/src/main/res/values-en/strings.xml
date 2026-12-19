@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">Peshka auto-play</string>
+    <string name="accessibility_service_description">Peshka auto-play taps the board cells for the move the bot recommends for your side. It works only when auto-play is enabled and never taps inside the Peshka app itself.</string>
+</resources>

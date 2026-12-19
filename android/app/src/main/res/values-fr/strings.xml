@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">Peshka — jeu automatique</string>
+    <string name="accessibility_service_description">Le jeu automatique de Peshka touche les cases du plateau pour le coup que le bot recommande pour votre camp. Il fonctionne uniquement lorsque le jeu automatique est activé et ne touche jamais dans l\'application Peshka elle-même.</string>
+</resources>

@@ -1,0 +1,67 @@
+name: Phone report
+description: Tried Peshka on your phone? Tell which device and draughts.io theme you used
+labels: [phone report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A report from any phone helps — "everything works" is useful too! You can write in English or Russian.
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and firmware
+      placeholder: Xiaomi Redmi Note 13, HyperOS 2
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: "14"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Peshka version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: permissions
+    attributes:
+      label: Did the permission flow work (notifications, over other apps, screen capture)?
+      options: [All allowed smoothly, Something was confusing, Failed]
+    validations:
+      required: true
+  - type: dropdown
+    id: recognition
+    attributes:
+      label: Board recognition
+      options: [Recognised reliably, Sometimes failed, Rarely recognised, Not checked]
+    validations:
+      required: true
+  - type: dropdown
+    id: turn
+    attributes:
+      label: Turn queue and hidden hints
+      options: [Correct on my turn and the opponent's, Sometimes wrong turn, Hints not hidden on opponent's turn, Not checked]
+    validations:
+      required: true
+  - type: dropdown
+    id: autoplay
+    attributes:
+      label: Auto-play on draughts.io
+      options: [Moved correctly for me (including multi-captures), Partial or wrong taps, Did not tap, Not checked / off]
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: draughts.io theme
+      placeholder: Classic dark / wooden / Chat Arena
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else (optional)
+      description: A screenshot of the panel over the board is very welcome.

@@ -1,0 +1,67 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! You can write in English or Russian. A screenshot of the board and of the
+        floating panel helps most for recognition problems.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where
+      options:
+        - Board recognition / analysis
+        - Turn queue or hints
+        - Floating panel or arrow
+        - Auto-play on draughts.io
+        - Offline game
+        - Settings, language or onboarding
+        - Build or install
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Pixel 8, Android 15
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Peshka version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: draughts.io board theme
+      options:
+        - Classic dark
+        - Warm wooden (Chat Arena and similar)
+        - Other / not sure
+        - Not about draughts.io
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you tapped, which side you play, and whether auto-play was on.
+      placeholder: |
+        1. Start analysis with side = Auto
+        2. Open draughts.io and play ...
+        3. ...
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or screen recording
+      description: Drag images here — a full-screen capture of the position (even when recognition failed) is ideal.

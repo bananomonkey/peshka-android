@@ -1,0 +1,27 @@
+name: Translation
+description: Add or improve a language, or report a translation mistake
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Chinese (zh), Polish (pl), ...
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of help
+      options:
+        - I'll translate it myself (new language)
+        - I'll fix or improve an existing translation
+        - I'm reporting a mistake in a translation
+        - I'm asking for a new language, someone else would need to translate
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Details
+      description: Which strings or screens, and your suggested wording. UI strings are in `lib/i18n/strings.dart`; native strings are in `NativeStrings.kt` and `res/values-*/strings.xml`.

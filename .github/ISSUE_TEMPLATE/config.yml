@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/bananomonkey/peshka-android/security/advisories/new
+    about: Please report vulnerabilities privately, not as a public issue.
+  - name: Website and downloads
+    url: https://bananomonkey.github.io/peshka-android/
+    about: Download the latest APK and read about features and limits.

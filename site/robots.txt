@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bananomonkey.github.io/peshka-android/sitemap.xml

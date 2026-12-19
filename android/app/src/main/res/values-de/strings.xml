@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">Peshka — Autospiel</string>
+    <string name="accessibility_service_description">Das Autospiel von Peshka tippt auf die Felder für den Zug, den der Bot für deine Seite empfiehlt. Es funktioniert nur bei aktiviertem Autospiel und tippt nie in der Peshka-App selbst.</string>
+</resources>
