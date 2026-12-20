@@ -8,7 +8,7 @@ and the release APK does not request the `INTERNET` permission, so Android does 
 You can verify the permissions of a downloaded APK yourself:
 
 ```bash
-aapt2 dump permissions Peshka-1.0.0.apk
+aapt2 dump permissions Peshka-1.1.0.apk
 ```
 
 It lists only `SYSTEM_ALERT_WINDOW`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PROJECTION` and
@@ -44,7 +44,7 @@ SDK слежки, а релизный APK не запрашивает разре
 Разрешения скачанного APK можно проверить самостоятельно:
 
 ```bash
-aapt2 dump permissions Peshka-1.0.0.apk
+aapt2 dump permissions Peshka-1.1.0.apk
 ```
 
 Там только `SYSTEM_ALERT_WINDOW`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PROJECTION` и

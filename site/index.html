@@ -38,13 +38,14 @@
       "applicationCategory": "GameApplication",
       "applicationSubCategory": "Board game assistant",
       "operatingSystem": "Android 8.0+",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.1.0",
+      "dateModified": "2026-12-20",
       "datePublished": "2026-12-19",
       "inLanguage": ["en", "ru", "es", "pt", "fr", "de", "tr", "zh"],
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "downloadUrl": "https://github.com/bananomonkey/peshka-android/releases/latest",
-      "fileSize": "54.6 MiB",
+      "fileSize": "56.9 MiB",
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "image": "https://bananomonkey.github.io/peshka-android/images/banner.png",
       "screenshot": [
@@ -78,7 +79,7 @@
         { "@type": "Question", "name": "Which draughts rules does it support?", "acceptedAnswer": { "@type": "Answer", "text": "Russian draughts 8×8: mandatory captures, men can capture backwards, multi-capture series, flying kings, promotion to king during a series with continuation, and no capturing the same piece twice." } },
         { "@type": "Question", "name": "Which languages does the interface support?", "acceptedAnswer": { "@type": "Answer", "text": "Russian, English, Spanish, Portuguese, French, German, Turkish and Simplified Chinese. The choice applies to the Flutter UI, the floating panel, the notification and native error messages." } },
         { "@type": "Question", "name": "How accurate is board recognition on draughts.io?", "acceptedAnswer": { "@type": "Answer", "text": "Peshka recognizes the board, men, kings and highlights on both classic dark and warm wooden themes, including Chat Arena boards. It was tested on 15 real phone screenshots and synthetic frames. If a theme is too different, it honestly says the position could not be recognized instead of guessing." } },
-        { "@type": "Question", "name": "Does auto-play work on a real phone?", "acceptedAnswer": { "@type": "Answer", "text": "Auto-play uses an optional Android accessibility service that taps only on your turn, uses exactly the first and last squares of the move path and recalculates coordinates from the latest detected board. The logic is covered by unit tests; Peshka 1.0.0 was tested on a physical Tecno Spark 30 and smoke-tested on an Android 11 emulator, and reports from other phones are welcome." } }
+        { "@type": "Question", "name": "Does auto-play work on a real phone?", "acceptedAnswer": { "@type": "Answer", "text": "Auto-play uses an optional Android accessibility service that taps only on your turn, uses exactly the first and last squares of the move path and recalculates coordinates from the latest detected board. The logic is covered by unit tests; Peshka 1.0.0 was tested on a physical Tecno Spark 30 and smoke-tested on an Android 11 emulator; the 1.1.0 offline-game changes are covered by Flutter widget tests, and reports from other phones are welcome." } }
       ]
     }
   ]
@@ -113,7 +114,7 @@
         <a class="btn primary" href="https://github.com/bananomonkey/peshka-android/releases/latest"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Download APK</a>
         <a class="btn" href="https://github.com/bananomonkey/peshka-android">Source on GitHub</a>
       </div>
-      <p class="meta">Version 1.0.0 for Android 8.0+ · 54.6 MiB · arm64-v8a, armeabi-v7a, x86_64 · GPL-3.0 · 8 interface languages</p>
+      <p class="meta">Version 1.1.0 for Android 8.0+ · 56.9 MiB · arm64-v8a, armeabi-v7a, x86_64 · GPL-3.0 · 8 interface languages</p>
     </div>
     <img class="phone" src="images/screens/en/2-game.png" width="1080" height="2280" alt="Peshka offline game with the built-in engine on an 8×8 Russian draughts board" fetchpriority="high">
   </div>
@@ -253,7 +254,7 @@
 <section id="privacy">
   <div class="wrap">
     <h2>Privacy and permissions</h2>
-    <p class="sub">Peshka has no servers, accounts, ads or analytics, and the release APK does not request the <code>INTERNET</code> permission. You can check it with <code>aapt2 dump permissions Peshka-1.0.0.apk</code>.</p>
+    <p class="sub">Peshka has no servers, accounts, ads or analytics, and the release APK does not request the <code>INTERNET</code> permission. You can check it with <code>aapt2 dump permissions Peshka-1.1.0.apk</code>.</p>
     <div class="grid two">
       <div class="card"><h3>Screen capture</h3><p>Android asks for confirmation every session and shows a foreground notification. Frames are processed in memory for recognition only and are never written to disk or transmitted. Analysis pauses while Peshka is in front.</p></div>
       <div class="card"><h3>Display over other apps</h3><p>Used to draw the floating panel and arrow over the game. It gives no access to screen content.</p></div>
@@ -274,26 +275,26 @@
     <details><summary>Which rules are supported?</summary><p>Russian draughts 8×8: mandatory captures, men capture backwards, multi-capture series, flying kings, promotion to king during a series with continuation, and no capturing the same piece twice. International 10×10 and English draughts are not implemented.</p></details>
     <details><summary>Which languages does the interface support?</summary><p>Russian, English, Spanish, Portuguese, French, German, Turkish and Simplified Chinese. The language applies to the Flutter UI, the floating panel, the notification and native error messages.</p></details>
     <details><summary>How well does it recognise draughts.io boards?</summary><p>Peshka recognises boards, men, kings and highlights on classic dark and warm wooden themes, including Chat Arena boards. It is tested on 15 real phone screenshots and synthetic frames. If a theme is too different, Peshka honestly says the position could not be recognised instead of guessing; there is no manual calibration editor.</p></details>
-    <details><summary>Was it tested on a real phone?</summary><p>Yes. Peshka 1.0.0 was tested on a physical Tecno Spark 30, and the release was also installed and smoke-tested on an Android 11 emulator: onboarding, all tabs and screens, floating panel, <span class="glyph blue">↻</span> restart and stopping via <span class="glyph red">■</span> in English, Russian and Chinese. Recognition is covered by real phone screenshots and 15 fixtures. Reports from other phones, themes and auto-play setups are welcome — see the Phone report issue template.</p></details>
+    <details><summary>Was it tested on a real phone?</summary><p>Yes. Peshka 1.0.0 was tested on a physical Tecno Spark 30, and the 1.0.0 release was also installed and smoke-tested on an Android 11 emulator: onboarding, all tabs and screens, floating panel, <span class="glyph blue">↻</span> restart and stopping via <span class="glyph red">■</span> in English, Russian and Chinese. Recognition is covered by real phone screenshots and 15 fixtures. The 1.1.0 offline-game changes (undo, save/resume, PDN, draw detection) are covered by Flutter widget tests. Reports from other phones, themes and auto-play setups are welcome — see the Phone report issue template.</p></details>
     <details><summary>What are the known limits?</summary><p>The offline game has no manual board editor yet; the release APK is signed with the standard Android debug key for sideloading, not for Google Play; and only Russian draughts 8×8 is supported.</p></details>
   </div>
 </section>
 
 <section id="download">
   <div class="wrap">
-    <h2>Download Peshka 1.0.0</h2>
-    <p class="sub">Android 8.0+ (API 26), 54.6 MiB, for arm64-v8a, armeabi-v7a and x86_64. Side-loading only; allow installation from your browser or file manager if Android asks.</p>
+    <h2>Download Peshka 1.1.0</h2>
+    <p class="sub">Android 8.0+ (API 26), 56.9 MiB, for arm64-v8a, armeabi-v7a and x86_64. Side-loading only; allow installation from your browser or file manager if Android asks. Signed with the same debug key as 1.0.0, so it installs over it.</p>
     <div class="download-box">
       <div>
-        <p><b style="color:var(--text)">Peshka-1.0.0.apk</b> · 57,233,101 bytes</p>
-        <p class="hash">SHA-256: f1fea95a0c8c54026903653dce3bb312e6f28264d8c7bd72a3641f61da99fa38</p>
+        <p><b style="color:var(--text)">Peshka-1.1.0.apk</b> · 59,645,277 bytes</p>
+        <p class="hash">SHA-256: a79ba1d4e3f7c2bc5951ac428de906e79dd8e3af19db28fc2a4e4472d4d71bbb</p>
       </div>
-      <a class="btn primary" href="https://github.com/bananomonkey/peshka-android/releases/download/v1.0.0/Peshka-1.0.0.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Download APK</a>
+      <a class="btn primary" href="https://github.com/bananomonkey/peshka-android/releases/download/v1.1.0/Peshka-1.1.0.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Download APK</a>
     </div>
     <pre><code># verify the download
-sha256sum Peshka-1.0.0.apk
+sha256sum Peshka-1.1.0.apk
 # check that there is no INTERNET permission
-aapt2 dump permissions Peshka-1.0.0.apk</code></pre>
+aapt2 dump permissions Peshka-1.1.0.apk</code></pre>
   </div>
 </section>
 
@@ -313,7 +314,7 @@ aapt2 dump permissions Peshka-1.0.0.apk</code></pre>
 
 <footer>
   <div class="wrap">
-    <span>Peshka 1.0.0 · GPL-3.0 · not affiliated with draughts.io</span>
+    <span>Peshka 1.1.0 · GPL-3.0 · not affiliated with draughts.io</span>
     <a href="https://github.com/bananomonkey/peshka-android">GitHub</a>
     <a href="https://github.com/bananomonkey/peshka-android/blob/main/README.md">README</a>
     <a href="https://github.com/bananomonkey/peshka-android/blob/main/CHANGELOG.md">Changelog</a>

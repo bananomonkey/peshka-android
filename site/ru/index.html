@@ -38,13 +38,14 @@
       "applicationCategory": "GameApplication",
       "applicationSubCategory": "Помощник для настольных игр",
       "operatingSystem": "Android 8.0+",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.1.0",
+      "dateModified": "2026-12-20",
       "datePublished": "2026-12-19",
       "inLanguage": ["ru", "en", "es", "pt", "fr", "de", "tr", "zh"],
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "downloadUrl": "https://github.com/bananomonkey/peshka-android/releases/latest",
-      "fileSize": "54.6 MiB",
+      "fileSize": "56.9 MiB",
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "image": "https://bananomonkey.github.io/peshka-android/images/banner-ru.png",
       "screenshot": [
@@ -78,7 +79,7 @@
         { "@type": "Question", "name": "Какие правила шашек поддерживаются?", "acceptedAnswer": { "@type": "Answer", "text": "Русские шашки 8×8: обязательное взятие, взятие простой назад, серийные взятия, дальнобойная дамка, превращение в дамку по ходу серии с продолжением и запрет повторного взятия одной фигуры." } },
         { "@type": "Question", "name": "На каких языках работает интерфейс?", "acceptedAnswer": { "@type": "Answer", "text": "Русский, английский, испанский, португальский, французский, немецкий, турецкий и упрощённый китайский. Выбор действует для Flutter-интерфейса, плавающей панели, уведомления и системных сообщений об ошибках." } },
         { "@type": "Question", "name": "Насколько точно распознаётся доска на draughts.io?", "acceptedAnswer": { "@type": "Answer", "text": "Peshka распознаёт доску, простых, дамок и подсветки на классической тёмной и тёплой деревянной темах, включая доски Chat Arena. Проверка шла на 15 реальных скриншотах с телефона и синтетических кадрах. Если тема сильно отличается, приложение честно сообщает, что позиция не распознана, а не угадывает." } },
-        { "@type": "Question", "name": "Работает ли автоигра на реальном телефоне?", "acceptedAnswer": { "@type": "Answer", "text": "Автоигра использует необязательную службу специальных возможностей Android: она нажимает только на вашем ходу, ровно по первой и последней клетке пути хода, и пересчитывает координаты по последней найденной рамке доски. Логика покрыта юнит-тестами; Peshka 1.0.0 проверена на физическом Tecno Spark 30 и на эмуляторе Android 11, а отчёты с других телефонов приветствуются." } }
+        { "@type": "Question", "name": "Работает ли автоигра на реальном телефоне?", "acceptedAnswer": { "@type": "Answer", "text": "Автоигра использует необязательную службу специальных возможностей Android: она нажимает только на вашем ходу, ровно по первой и последней клетке пути хода, и пересчитывает координаты по последней найденной рамке доски. Логика покрыта юнит-тестами; Peshka 1.0.0 проверена на физическом Tecno Spark 30 и на эмуляторе Android 11; изменения 1.1.0 в офлайн-игре покрыты Flutter-виджет-тестами, а отчёты с других телефонов приветствуются." } }
       ]
     }
   ]
@@ -113,7 +114,7 @@
         <a class="btn primary" href="https://github.com/bananomonkey/peshka-android/releases/latest"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Скачать APK</a>
         <a class="btn" href="https://github.com/bananomonkey/peshka-android">Исходники на GitHub</a>
       </div>
-      <p class="meta">Версия 1.0.0 для Android 8.0+ · 54,6 МиБ · arm64-v8a, armeabi-v7a, x86_64 · GPL-3.0 · 8 языков интерфейса</p>
+      <p class="meta">Версия 1.1.0 для Android 8.0+ · 56,9 МиБ · arm64-v8a, armeabi-v7a, x86_64 · GPL-3.0 · 8 языков интерфейса</p>
     </div>
     <img class="phone" src="../images/screens/ru/2-game.png" width="1080" height="2280" alt="Офлайн-игра Peshka против встроенного движка на доске русских шашек 8×8" fetchpriority="high">
   </div>
@@ -253,7 +254,7 @@
 <section id="privacy">
   <div class="wrap">
     <h2>Приватность и разрешения</h2>
-    <p class="sub">У Peshka нет серверов, аккаунтов, рекламы и аналитики, а релизный APK не запрашивает разрешение <code>INTERNET</code>. Это можно проверить командой <code>aapt2 dump permissions Peshka-1.0.0.apk</code>.</p>
+    <p class="sub">У Peshka нет серверов, аккаунтов, рекламы и аналитики, а релизный APK не запрашивает разрешение <code>INTERNET</code>. Это можно проверить командой <code>aapt2 dump permissions Peshka-1.1.0.apk</code>.</p>
     <div class="grid two">
       <div class="card"><h3>Захват экрана</h3><p>Android каждый раз спрашивает подтверждение и показывает уведомление foreground-службы. Кадры обрабатываются в памяти только для распознавания и никогда не записываются на диск и не передаются. Пока Peshka на переднем плане, анализ приостанавливается.</p></div>
       <div class="card"><h3>Показ поверх других окон</h3><p>Нужен для плавающей панели и стрелки поверх игры. Доступа к содержимому экрана не даёт.</p></div>
@@ -274,26 +275,26 @@
     <details><summary>Какие правила поддерживаются?</summary><p>Русские шашки 8×8: обязательное взятие, взятие простой назад, серийные взятия, дальнобойная дамка, превращение в дамку по ходу серии с продолжением и запрет повторного взятия одной фигуры. Международные 10×10 и английские шашки не реализованы.</p></details>
     <details><summary>На каких языках работает интерфейс?</summary><p>Русский, английский, испанский, португальский, французский, немецкий, турецкий и упрощённый китайский. Язык применяется к Flutter-интерфейсу, плавающей панели, уведомлению и системным сообщениям об ошибках.</p></details>
     <details><summary>Насколько хорошо распознаются доски draughts.io?</summary><p>Peshka распознаёт доски, простых, дамок и подсветки на классической тёмной и тёплой деревянной темах, включая Chat Arena. Проверка — 15 реальных скриншотов с телефона и синтетические кадры. Если тема сильно отличается, приложение честно сообщает, что позиция не распознана, а не угадывает; ручного редактора калибровки больше нет.</p></details>
-    <details><summary>Проверялось ли на реальном телефоне?</summary><p>Да. Peshka 1.0.0 проверена на физическом Tecno Spark 30; кроме того, релиз установлен и проверен на эмуляторе Android 11: онбординг, все вкладки и экраны, плавающая панель, рестарт <span class="glyph blue">↻</span> и остановка через <span class="glyph red">■</span> на английском, русском и китайском. Распознавание проверено на реальных скриншотах с телефона и 15 фикстурах. Отчёты с других телефонов, тем и настроек автоигры приветствуются — см. шаблон Phone report.</p></details>
+    <details><summary>Проверялось ли на реальном телефоне?</summary><p>Да. Peshka 1.0.0 проверена на физическом Tecno Spark 30; кроме того, релиз 1.0.0 установлен и проверен на эмуляторе Android 11: онбординг, все вкладки и экраны, плавающая панель, рестарт <span class="glyph blue">↻</span> и остановка через <span class="glyph red">■</span> на английском, русском и китайском. Распознавание проверено на реальных скриншотах с телефона и 15 фикстурах. Изменения 1.1.0 в офлайн-игре (отмена хода, сохранение, PDN, ничья) покрыты Flutter-виджет-тестами. Отчёты с других телефонов, тем и настроек автоигры приветствуются — см. шаблон Phone report.</p></details>
     <details><summary>Какие есть ограничения?</summary><p>В офлайн-игре пока нет ручного редактора доски; релизный APK подписан стандартным отладочным ключом Android для ручной установки, а не для Google Play; поддерживаются только русские шашки 8×8.</p></details>
   </div>
 </section>
 
 <section id="download">
   <div class="wrap">
-    <h2>Скачать Peshka 1.0.0</h2>
-    <p class="sub">Android 8.0+ (API 26), 54,6 МиБ, для arm64-v8a, armeabi-v7a и x86_64. Установка вручную; разрешите установку из браузера или файлового менеджера, если Android спросит.</p>
+    <h2>Скачать Peshka 1.1.0</h2>
+    <p class="sub">Android 8.0+ (API 26), 56,9 МиБ, для arm64-v8a, armeabi-v7a и x86_64. Установка вручную; разрешите установку из браузера или файлового менеджера, если Android спросит. Подписан тем же отладочным ключом, что и 1.0.0, поэтому ставится поверх неё.</p>
     <div class="download-box">
       <div>
-        <p><b style="color:var(--text)">Peshka-1.0.0.apk</b> · 57 233 101 байт</p>
-        <p class="hash">SHA-256: f1fea95a0c8c54026903653dce3bb312e6f28264d8c7bd72a3641f61da99fa38</p>
+        <p><b style="color:var(--text)">Peshka-1.1.0.apk</b> · 59 645 277 байт</p>
+        <p class="hash">SHA-256: a79ba1d4e3f7c2bc5951ac428de906e79dd8e3af19db28fc2a4e4472d4d71bbb</p>
       </div>
-      <a class="btn primary" href="https://github.com/bananomonkey/peshka-android/releases/download/v1.0.0/Peshka-1.0.0.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Скачать APK</a>
+      <a class="btn primary" href="https://github.com/bananomonkey/peshka-android/releases/download/v1.1.0/Peshka-1.1.0.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Скачать APK</a>
     </div>
     <pre><code># проверить скачанный файл
-sha256sum Peshka-1.0.0.apk
+sha256sum Peshka-1.1.0.apk
 # убедиться, что разрешения INTERNET нет
-aapt2 dump permissions Peshka-1.0.0.apk</code></pre>
+aapt2 dump permissions Peshka-1.1.0.apk</code></pre>
   </div>
 </section>
 
@@ -313,7 +314,7 @@ aapt2 dump permissions Peshka-1.0.0.apk</code></pre>
 
 <footer>
   <div class="wrap">
-    <span>Peshka 1.0.0 · GPL-3.0 · не связано с draughts.io</span>
+    <span>Peshka 1.1.0 · GPL-3.0 · не связано с draughts.io</span>
     <a href="https://github.com/bananomonkey/peshka-android">GitHub</a>
     <a href="https://github.com/bananomonkey/peshka-android/blob/main/README.ru.md">README</a>
     <a href="https://github.com/bananomonkey/peshka-android/blob/main/CHANGELOG.md">Изменения</a>

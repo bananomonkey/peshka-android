@@ -3,7 +3,7 @@
 All notable changes to Peshka. Versions follow `versionName` in `pubspec.yaml`; each release's notes are taken
 from its section here.
 
-## Unreleased
+## 1.1.0 — 2026-12-20
 
 ### Offline game
 
@@ -47,6 +47,13 @@ from its section here.
 - Started a native-speaker translation review checklist with per-language tasks (`zh`, `es`, `pt`, `fr`, `de`,
   `tr`; `ru` and `en` are the reference) — see [TRANSLATION_REVIEW.md](TRANSLATION_REVIEW.md) and language
   issues #2–#7.
+
+### Packaging and tests
+
+- Release APK `Peshka-1.1.0.apk` for Android 8.0+ (API 26), ABIs `arm64-v8a`, `armeabi-v7a`, `x86_64`, with no
+  `INTERNET` permission, signed with the same debug key as 1.0.0 so it installs over it.
+- Tests: 69 Flutter/Dart (11 new), 27 Go and 62 Kotlin JVM; CI also checks documentation links, images and
+  anchors.
 
 ## 1.0.0 — 2026-12-19
 
