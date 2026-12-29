@@ -774,6 +774,99 @@ void main() {
     expect(board.cells[CheckersPosition.sqToIndex(12)], 'b');
   });
 
+  testWidgets(
+    'offline game multi-capture uses source and final square, then offers variants',
+    (tester) async {
+      usePhoneViewport(tester);
+      final bridge = FakeAnalysisBridge();
+      const pathA = [20, 13, 6, 1, 4];
+      const pathB = [20, 17, 10, 3, 4];
+      final notationA = pathA
+          .map(CheckersPosition.sqToNotation)
+          .join(':');
+      final notationB = pathB
+          .map(CheckersPosition.sqToNotation)
+          .join(':');
+      bridge.offlineLegalHandler = (cells, turn) => jsonEncode({
+        'ok': true,
+        'moves': [
+          {
+            'notation': notationA,
+            'from': 20,
+            'to': 4,
+            'path': pathA,
+            'captures': [8, 9, 10, 11],
+            'promoted': false,
+          },
+          {
+            'notation': notationB,
+            'from': 20,
+            'to': 4,
+            'path': pathB,
+            'captures': [12, 14, 15, 18],
+            'promoted': false,
+          },
+        ],
+      });
+      bridge.offlineBestHandler = (cells, turn, depth, timeMs) => jsonEncode({
+        'ok': true,
+        'from': 8,
+        'to': 12,
+        'notation': 'b6-a5',
+        'path': [8, 12],
+        'captures': <int>[],
+        'promoted': false,
+        'score': 0,
+        'depth': depth,
+        'nodes': 100,
+        'elapsedMs': 10,
+      });
+      await pumpApp(tester, bridge: bridge);
+      await tester.tap(find.byIcon(Icons.sports_esports_outlined));
+      await tester.pumpAndSettle();
+
+      final boardFinder = find.byType(BoardView);
+      final rect = tester.getRect(boardFinder);
+      final cell = rect.width / 8;
+      final (sourceRow, sourceCol) = CheckersPosition.sqToRowCol(20);
+      final (destRow, destCol) = CheckersPosition.sqToRowCol(4);
+      await tester.tapAt(
+        rect.topLeft +
+            Offset((sourceCol + 0.5) * cell, (sourceRow + 0.5) * cell),
+      );
+      await tester.pump();
+      expect(find.widgetWithText(ActionChip, notationA), findsOneWidget);
+      expect(find.widgetWithText(ActionChip, notationB), findsOneWidget);
+
+      // Destination is the final landing square, not an intermediate square.
+      await tester.tapAt(
+        rect.topLeft + Offset((destCol + 0.5) * cell, (destRow + 0.5) * cell),
+      );
+      await tester.pump();
+      expect(
+        find.text('Несколько вариантов — выберите ход в списке ниже'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.widgetWithText(ActionChip, notationA));
+      await tester.pumpAndSettle();
+      expect(bridge.offlineBestCalls.length, 1);
+      expect(find.textContaining('Белые: $notationA'), findsWidgets);
+      final board = tester.widget<BoardView>(boardFinder);
+      expect(
+        board.cells[CheckersPosition.sqToIndex(20)],
+        '.',
+      );
+      expect(
+        board.cells[CheckersPosition.sqToIndex(4)],
+        'w',
+      );
+      for (final cap in [8, 9, 10, 11]) {
+        expect(board.cells[CheckersPosition.sqToIndex(cap)], '.');
+      }
+    },
+  );
+
   testWidgets('offline game lets the bot open when the human plays black', (
     tester,
   ) async {

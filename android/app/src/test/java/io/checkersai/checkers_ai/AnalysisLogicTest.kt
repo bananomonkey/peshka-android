@@ -344,6 +344,12 @@ class AnalysisLogicTest {
         assertEquals(360f, long[1].first, 0.01f) // sq 1 = d8 (row 0, col 3)
         assertEquals(70f, long[1].second, 0.01f)
 
+        // Four captured pieces: the path has five landing squares, still only
+        // the starting piece and the final destination are tapped.
+        val fourCaptures = AutoPlayLogic.tapPoints(board, listOf(10, 17, 26, 19, 28), false)
+        assertEquals(2, fourCaptures.size)
+        assertEquals(AutoPlayLogic.tapPoints(board, listOf(10, 28), false), fourCaptures)
+
         assertTrue(AutoPlayLogic.tapPoints(board, listOf(13), false).isEmpty())
         assertTrue(AutoPlayLogic.tapPoints(board, listOf(13, 40), false).isEmpty())
     }
