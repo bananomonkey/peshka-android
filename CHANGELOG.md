@@ -3,6 +3,39 @@
 All notable changes to Peshka. Versions follow `versionName` in `pubspec.yaml`; each release's notes are taken
 from its section here.
 
+## Unreleased — 1.2.0
+
+### Updates
+
+- Added a **Settings → Updates** card with a manual **Check for updates** button. It calls the public GitHub
+  Releases API for `bananamonkey/peshka-android`, compares the latest release tag with the installed version and
+  shows either "up to date" or the available version with **Download APK** and **Open release on GitHub** buttons.
+- The check runs only when the button is tapped: no automatic or background requests, no telemetry. Added the
+  `INTERNET` permission for this check and tightened external links to `draughts.io` and this repository's GitHub
+  paths through `UpdateLogic.isAllowedExternalUrl`.
+- New Kotlin `UpdateLogic`/`UpdateChecker` and Flutter bridge method `checkForUpdate`; errors are reported honestly
+  and fall back to the browser button. Updated `localNote` in all 8 languages to say the internet is used only for
+  the update check.
+
+### Translations
+
+- Independent AI/self-review pass over es, pt, fr, de, tr and zh across `strings.dart`, `NativeStrings.kt` and
+  the accessibility service descriptions: fixed grammar/agreement, French typography and `Trait`, German
+  `Am Zug`/`Umwandlung zur Dame`/`Stein`, Portuguese `jogo automático`, Spanish draughts terms (`Mate`, `Ficha`),
+  Chinese square/king terminology, Turkish `Pozisyon`/`sıra sizde`, overlay and capture wording, and aligned
+  native panel strings with the Flutter UI.
+- Added update-check strings in all 8 languages. As noted in `TRANSLATION_REVIEW.md`, AI/self review is not a
+  native-speaker review: native-speaker confirmation is still wanted for es, pt, fr, de and tr (issues #3–#7).
+
+### Tests and docs
+
+- Added Kotlin `UpdateLogicTest` (version comparison, URL allowlist, release JSON parsing) and Flutter widget tests
+  for up-to-date, update-available and failure/browser-fallback states. Totals: 73 Flutter/Dart and 68 Kotlin JVM
+  tests (Go engine tests unchanged at 27).
+- Updated README (English/Russian), privacy policy, security policy, website, issue template and changelog to
+  disclose the optional `INTERNET` permission starting in 1.2.0 and to state that the published 1.1.1 APK still
+  has no internet permission.
+
 ## 1.1.1 — 2026-12-29
 
 ### Translations

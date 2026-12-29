@@ -30,6 +30,11 @@ class FakeAnalysisBridge implements AnalysisBridge {
   offlineBestHandler;
   int offlineCancelCalls = 0;
   bool openUrlResult = true;
+  String checkUpdateResult = jsonEncode({
+    'ok': false,
+    'error': 'not configured',
+  });
+  final List<String> updateCheckCalls = <String>[];
 
   @override
   Stream<String> get states => _stateController.stream;
@@ -91,6 +96,13 @@ class FakeAnalysisBridge implements AnalysisBridge {
     calls.add('openUrl');
     urls.add(url);
     return openUrlResult;
+  }
+
+  @override
+  Future<String> checkForUpdate() async {
+    calls.add('checkForUpdate');
+    updateCheckCalls.add('checkForUpdate');
+    return checkUpdateResult;
   }
 
   @override

@@ -34,5 +34,5 @@ body:
     attributes:
       label: Scope check
       options:
-        - label: This keeps Peshka offline and without accounts or ads
+        - label: This keeps Peshka's core analysis offline (any network use is user-initiated and documented) and adds no accounts or ads
           required: true

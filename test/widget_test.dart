@@ -1085,4 +1085,100 @@ void main() {
     expect(board.cells[CheckersPosition.sqToIndex(8)], '.');
     expect(board.cells[CheckersPosition.sqToIndex(12)], 'b');
   });
+
+  testWidgets('update check reports when the app is up to date', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    final bridge = FakeAnalysisBridge()
+      ..checkUpdateResult = jsonEncode({
+        'ok': true,
+        'currentVersion': '1.1.1',
+        'latestVersion': '1.1.1',
+        'updateAvailable': false,
+        'releaseUrl': 'https://github.com/bananamonkey/peshka-android/releases/tag/v1.1.1',
+        'apkUrl': 'https://github.com/bananamonkey/peshka-android/releases/download/v1.1.1/Peshka-1.1.1.apk',
+      });
+    await pumpApp(tester, bridge: bridge);
+    await tester.tap(find.byIcon(Icons.tune_outlined));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const ValueKey('check_updates')));
+    await tester.tap(find.byKey(const ValueKey('check_updates')));
+    await tester.pump();
+    await tester.pump();
+
+    expect(bridge.updateCheckCalls, hasLength(1));
+    expect(find.text('У вас последняя версия (1.1.1).'), findsOneWidget);
+    expect(find.byKey(const ValueKey('download_apk')), findsNothing);
+  });
+
+  testWidgets('update available offers APK and GitHub release buttons', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    const apkUrl =
+        'https://github.com/bananamonkey/peshka-android/releases/download/v1.2.0/Peshka-1.2.0.apk';
+    const releaseUrl =
+        'https://github.com/bananamonkey/peshka-android/releases/tag/v1.2.0';
+    final bridge = FakeAnalysisBridge()
+      ..checkUpdateResult = jsonEncode({
+        'ok': true,
+        'currentVersion': '1.1.1',
+        'latestVersion': '1.2.0',
+        'updateAvailable': true,
+        'releaseUrl': releaseUrl,
+        'apkUrl': apkUrl,
+      });
+    await pumpApp(tester, bridge: bridge);
+    await tester.tap(find.byIcon(Icons.tune_outlined));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const ValueKey('check_updates')));
+    await tester.tap(find.byKey(const ValueKey('check_updates')));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Доступна версия 1.2.0.'), findsOneWidget);
+    await scrollTo(tester, find.byKey(const ValueKey('download_apk')));
+    await tester.tap(find.byKey(const ValueKey('download_apk')));
+    await tester.pump();
+    expect(bridge.urls, [apkUrl]);
+
+    await scrollTo(tester, find.byKey(const ValueKey('open_release')));
+    await tester.tap(find.byKey(const ValueKey('open_release')));
+    await tester.pump();
+    expect(bridge.urls, [apkUrl, releaseUrl]);
+  });
+
+  testWidgets('update check failure and browser failure are shown honestly', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    final bridge = FakeAnalysisBridge()
+      ..checkUpdateResult = jsonEncode({'ok': false, 'error': 'network'});
+    await pumpApp(tester, bridge: bridge);
+    await tester.tap(find.byIcon(Icons.tune_outlined));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const ValueKey('check_updates')));
+    await tester.tap(find.byKey(const ValueKey('check_updates')));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Не удалось проверить обновления'), findsOneWidget);
+
+    bridge.checkUpdateResult = jsonEncode({
+      'ok': true,
+      'latestVersion': '1.2.0',
+      'updateAvailable': true,
+      'apkUrl': '',
+      'releaseUrl':
+          'https://github.com/bananamonkey/peshka-android/releases/tag/v1.2.0',
+    });
+    bridge.openUrlResult = false;
+    await tester.tap(find.byKey(const ValueKey('check_updates')));
+    await tester.pump();
+    await tester.pump();
+    await scrollTo(tester, find.byKey(const ValueKey('open_release')));
+    await tester.tap(find.byKey(const ValueKey('open_release')));
+    await tester.pump();
+    expect(find.text('Не удалось открыть браузер'), findsOneWidget);
+  });
 }

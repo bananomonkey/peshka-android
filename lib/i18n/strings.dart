@@ -132,23 +132,23 @@ class AppStrings {
     '打开 draughts.io',
   );
   String get localNote => _t(
-    'Всё работает локально на устройстве, без интернета.',
-    'Everything runs locally on your device, no internet.',
-    'Todo funciona localmente en el dispositivo, sin internet.',
-    'Tudo funciona localmente no dispositivo, sem internet.',
-    'Tout fonctionne localement sur l’appareil, sans internet.',
-    'Alles läuft lokal auf dem Gerät, ohne Internet.',
-    'Her şey cihazda yerel olarak çalışır, internet gerekmez.',
-    '一切都在设备本地运行，无需联网。',
+    'Всё работает локально на устройстве; интернет нужен только для проверки обновлений.',
+    'Everything works locally on your device; internet is only used when you check for updates.',
+    'Todo funciona localmente en el dispositivo; internet solo se usa al buscar actualizaciones.',
+    'Tudo funciona localmente no dispositivo; a internet só é usada ao verificar atualizações.',
+    'Tout fonctionne localement sur l’appareil ; internet n’est utilisé que pour vérifier les mises à jour.',
+    'Alles läuft lokal auf dem Gerät; Internet wird nur für die Update-Suche verwendet.',
+    'Her şey cihazda yerel olarak çalışır; internet yalnızca güncelleme denetiminde kullanılır.',
+    '一切都在设备本地运行；仅检查更新时才会联网。',
   );
   String get permissionNote => _t(
     'При первом запуске Android запросит разрешения на показ поверх других окон и захват экрана.',
     'On first start Android will ask for overlay and screen-capture permissions.',
-    'En el primer inicio Android pedirá permisos de superposición y captura de pantalla.',
+    'En el primer inicio Android pedirá permisos para mostrarse sobre otras apps y para capturar la pantalla.',
     'No primeiro início o Android pedirá permissões de sobreposição e captura de tela.',
     'Au premier lancement Android demandera les autorisations de superposition et de capture d’écran.',
     'Beim ersten Start fragt Android nach Overlay- und Bildschirmaufnahme-Berechtigungen.',
-    'İlk açılışta Android, diğer uygulamaların üzerine çizim ve ekran yakalama izinlerini isteyecek.',
+    'İlk açılışta Android, diğer uygulamaların üzerinde gösterme ve ekran yakalama izinlerini isteyecek.',
     '首次启动时，Android 会请求悬浮窗和录制屏幕权限。',
   );
   String get chooseTurn => _t(
@@ -158,7 +158,7 @@ class AppStrings {
     'Escolha quem joga agora. A recomendação será recalculada imediatamente.',
     'Choisissez qui joue maintenant. La recommandation sera recalculée immédiatement.',
     'Wähle, wer jetzt zieht. Die Empfehlung wird sofort neu berechnet.',
-    'Kimin oynadığını seçin. Öneri hemen yeniden hesaplanacak.',
+    'Sıranın kimde olduğunu seçin. Öneri hemen güncellenecek.',
     '选择当前行棋方，推荐走法会立即重新计算。',
   );
   String get whiteToMove => _t(
@@ -186,8 +186,8 @@ class AppStrings {
     'Could not automatically detect whose turn it is',
     'No se pudo detectar automáticamente el turno',
     'Não foi possível detectar automaticamente de quem é a vez',
-    'Impossible de détecter automatiquement le tour',
-    'Zug konnte nicht automatisch erkannt werden',
+    'Impossible de déterminer automatiquement le tour de jeu',
+    'Wer am Zug ist, konnte nicht automatisch erkannt werden',
     'Sıra otomatik olarak belirlenemedi',
     '无法自动判断轮到哪一方',
   );
@@ -198,7 +198,7 @@ class AppStrings {
     'Posição',
     'Position',
     'Stellung',
-    'Konum',
+    'Pozisyon',
     '局面',
   );
   String get recognized => _t(
@@ -236,8 +236,8 @@ class AppStrings {
     'Turn:',
     'Turno:',
     'Vez:',
-    'Tour :',
-    'Zug:',
+    'Trait :',
+    'Am Zug:',
     'Sıra:',
     '行棋方：',
   );
@@ -254,10 +254,10 @@ class AppStrings {
   String get confidenceLabel => _t(
     'Уверенность распознавания:',
     'Recognition confidence:',
-    'Confianza de reconocimiento:',
+    'Confianza del reconocimiento:',
     'Confiança do reconhecimento:',
-    'Confiance de reconnaissance :',
-    'Erkennungs-Sicherheit:',
+    'Fiabilité de la reconnaissance :',
+    'Erkennungssicherheit:',
     'Tanıma güveni:',
     '识别置信度：',
   );
@@ -276,9 +276,9 @@ class AppStrings {
     'The hint and arrow are hidden while the opponent moves. They reappear when it’s your turn.',
     'La pista y la flecha están ocultas mientras juega el rival. Vuelven cuando es tu turno.',
     'A dica e a seta ficam ocultas enquanto o adversário joga. Elas voltam na sua vez.',
-    'L’indice et la flèche sont masqués pendant le tour adverse. Ils réapparaissent à votre tour.',
+    'L’indice et la flèche sont masqués pendant le tour de l’adversaire. Ils réapparaissent à votre tour.',
     'Hinweis und Pfeil sind versteckt, solange der Gegner zieht. Sie erscheinen wieder bei deinem Zug.',
-    'Rakip oynarken ipucu ve ok gizlidir. Sıranızda yeniden görünürler.',
+    'Rakip oynarken ipucu ve ok gizlidir. Sıra size geldiğinde yeniden görünürler.',
     '对手走棋时，提示和箭头会隐藏；轮到你时自动重新显示。',
   );
   String get recommendationTitle => _t(
@@ -306,7 +306,7 @@ class AppStrings {
     'Choose the turn to start the search.',
     'Elige el turno para iniciar la búsqueda.',
     'Escolha a vez para iniciar a busca.',
-    'Choisissez le tour pour lancer la recherche.',
+    'Choisissez qui joue pour lancer la recherche.',
     'Wähle den Zug, um die Suche zu starten.',
     'Aramayı başlatmak için sırayı seçin.',
     '请选择行棋方以开始搜索。',
@@ -390,14 +390,14 @@ class AppStrings {
     'Coronación',
     'Promoção a dama',
     'Promotion en dame',
-    'Dame wird',
-    'Damaya yükselme',
+    'Umwandlung zur Dame',
+    'Dama olma',
     '升为王棋',
   );
   String get matePill =>
-      _t('Мат', 'Mate', 'Jaque mate', 'Mate', 'Mat', 'Matt', 'Mat', '将杀');
+      _t('Мат', 'Mate', 'Mate', 'Mate', 'Mat', 'Matt', 'Mat', '绝杀');
   String get mateShort =>
-      _t('мат', 'mate', 'mate', 'mate', 'mat', 'Matt', 'mat', '将杀');
+      _t('мат', 'mate', 'mate', 'mate', 'mat', 'Matt', 'mat', '绝杀');
   String get timeLimitPill => _t(
     'Лимит времени',
     'Time limit',
@@ -425,7 +425,7 @@ class AppStrings {
     'Inicie a análise para ver a posição',
     'Démarrez l’analyse pour voir la position',
     'Starte die Analyse, um die Stellung zu sehen',
-    'Konumu görmek için analizi başlatın',
+    'Pozisyonu görmek için analizi başlatın',
     '开始分析以查看局面',
   );
   String get recognitionFailed => _t(
@@ -434,14 +434,14 @@ class AppStrings {
     'No se pudo reconocer la posición',
     'Não foi possível reconhecer a posição',
     'Impossible de reconnaître la position',
-    'Position konnte nicht erkannt werden',
-    'Konum tanınamadı',
+    'Stellung konnte nicht erkannt werden',
+    'Pozisyon tanınamadı',
     '无法识别局面',
   );
   String get noticeStateLoadFailed => _t(
     'Не удалось получить состояние Android-слоя',
     'Could not get the Android layer state',
-    'No se pudo obtener el estado de Android',
+    'No se pudo obtener el estado de la capa de Android',
     'Não foi possível obter o estado da camada Android',
     'Impossible d’obtenir l’état de la couche Android',
     'Status der Android-Schicht konnte nicht gelesen werden',
@@ -461,10 +461,10 @@ class AppStrings {
   String get noticeOverlayDenied => _t(
     'Без разрешения «Поверх других окон» плавающее окно недоступно',
     'Without the “Display over other apps” permission the floating window is unavailable',
-    'Sin permiso para mostrarse sobre otras apps, la ventana flotante no está disponible',
-    'Sem permissão para exibir sobre outros apps, a janela flutuante não está disponível',
+    'Sin el permiso «Mostrar sobre otras apps», la ventana flotante no está disponible',
+    'Sem a permissão “Exibir sobre outros apps”, a janela flutuante fica indisponível',
     'Sans l’autorisation « Afficher par-dessus les autres applications », la fenêtre flottante est indisponible',
-    'Ohne die Berechtigung „Über andere Apps anzeigen“ ist das schwebende Fenster nicht verfügbar',
+    'Ohne die Berechtigung „Über anderen Apps anzeigen“ ist das schwebende Fenster nicht verfügbar',
     '“Diğer uygulamaların üzerinde göster” izni olmadan yüzen pencere kullanılamaz',
     '没有“显示在其他应用上层”权限，无法使用悬浮窗',
   );
@@ -522,9 +522,9 @@ class AppStrings {
     'Не удалось изменить очередь хода',
     'Could not change whose turn it is',
     'No se pudo cambiar el turno',
-    'Não foi possível alterar a vez',
-    'Impossible de changer le tour',
-    'Zugfolge konnte nicht geändert werden',
+    'Não foi possível alterar de quem é a vez',
+    'Impossible de modifier le tour de jeu',
+    'Wer am Zug ist, konnte nicht geändert werden',
     'Sıra değiştirilemedi',
     '无法更改行棋方',
   );
@@ -574,20 +574,20 @@ class AppStrings {
     'За белых',
     'Play white',
     'Jugar blancas',
-    'Jogar de brancas',
-    'Jouer blanc',
+    'Jogar com as brancas',
+    'Jouer les blancs',
     'Weiß spielen',
-    'Beyaz oyna',
+    'Beyazlarla oyna',
     '执白',
   );
   String get playBlack => _t(
     'За чёрных',
     'Play black',
     'Jugar negras',
-    'Jogar de pretas',
-    'Jouer noir',
+    'Jogar com as pretas',
+    'Jouer les noirs',
     'Schwarz spielen',
-    'Siyah oyna',
+    'Siyahlarla oyna',
     '执黑',
   );
   String get yourMovePick => _t(
@@ -596,7 +596,7 @@ class AppStrings {
     'Tu turno — elige una pieza',
     'Sua vez — escolha uma peça',
     'À vous de jouer — choisissez une pièce',
-    'Du bist am Zug — wähle eine Figur',
+    'Du bist am Zug — wähle einen Stein',
     'Sıra sizde — bir taş seçin',
     '轮到你 — 请选择一枚棋子',
   );
@@ -653,11 +653,11 @@ class AppStrings {
   String get gameOverNoMoves => _t(
     'Партия окончена: у {1} нет ходов',
     'Game over: {1} has no moves',
-    'Partida terminada: {1} no tiene jugadas',
-    'Partida encerrada: {1} não tem jogadas',
-    'Partie terminée : {1} n’a plus de coups',
+    'Partida terminada: {1} no tienen jugadas',
+    'Partida encerrada: {1} não têm jogadas',
+    'Partie terminée : {1} n’ont plus de coups',
     'Spiel beendet: {1} hat keine Züge',
-    'Oyun bitti: {1} taşların hamlesi kalmadı',
+    'Oyun bitti: {1}ın hamlesi kalmadı',
     '对局结束：{1}无棋可走',
   );
   String get whites => _t(
@@ -665,7 +665,7 @@ class AppStrings {
     'white',
     'las blancas',
     'as brancas',
-    'blancs',
+    'les blancs',
     'Weiß',
     'beyaz',
     '白方',
@@ -675,7 +675,7 @@ class AppStrings {
     'black',
     'las negras',
     'as pretas',
-    'noirs',
+    'les noirs',
     'Schwarz',
     'siyah',
     '黑方',
@@ -688,7 +688,7 @@ class AppStrings {
     'tus piezas:',
     'suas peças:',
     'vos pièces :',
-    'deine Figuren:',
+    'deine Steine:',
     'taşlarınız:',
     '你的棋子：',
   );
@@ -698,29 +698,29 @@ class AppStrings {
     'Buscando jugadas legales…',
     'Procurando jogadas legais…',
     'Recherche des coups légaux…',
-    'Suche legale Züge…',
+    'Suche nach legalen Zügen…',
     'Geçerli hamleler aranıyor…',
     '正在查找合法走法…',
   );
   String get pieceNoMoves => _t(
     'У шашки {1} нет ходов',
     'Piece {1} has no moves',
-    'La pieza {1} no tiene jugadas',
-    'A peça {1} não tem jogadas',
-    'La pièce {1} n’a pas de coups',
-    'Figur {1} hat keine Züge',
+    'La pieza en {1} no tiene jugadas',
+    'A peça em {1} não tem jogadas',
+    'La pièce en {1} n’a pas de coups',
+    'Stein auf {1} hat keine Züge',
     '{1} taşının hamlesi yok',
-    '{1} 号棋子无棋可走',
+    '{1} 格棋子无棋可走',
   );
   String get piecePickCell => _t(
     'Шашка {1}: выберите клетку или ход',
     'Piece {1}: choose a square or a move',
-    'Pieza {1}: elige una casilla o una jugada',
-    'Peça {1}: escolha uma casa ou uma jogada',
-    'Pièce {1}: choisissez une case ou un coup',
-    'Figur {1}: wähle ein Feld oder einen Zug',
+    'Pieza en {1}: elige una casilla o una jugada',
+    'Peça em {1}: escolha uma casa ou uma jogada',
+    'Pièce en {1} : choisissez une case ou un coup',
+    'Stein auf {1}: wähle ein Feld oder einen Zug',
     '{1} taşı: bir kare veya hamle seçin',
-    '棋子 {1}：选择目标格或走法',
+    '位于 {1} 的棋子：选择目标格或走法',
   );
   String get multipleChoices => _t(
     'Несколько вариантов — выберите ход в списке ниже',
@@ -747,7 +747,7 @@ class AppStrings {
     'No connection to the engine',
     'Sin conexión con el motor',
     'Sem conexão com o motor',
-    'Pas de liaison avec le moteur',
+    'Pas de connexion au moteur',
     'Keine Verbindung zur Engine',
     'Motora bağlantı yok',
     '未连接到引擎',
@@ -841,7 +841,7 @@ class AppStrings {
     'sua vez',
     'à vous',
     'du bist dran',
-    'sıranız',
+    'sıra sizde',
     '轮到你',
   );
   String get botPill =>
@@ -863,7 +863,7 @@ class AppStrings {
     'Você joga no seu próprio tabuleiro; o motor responde pelo adversário.',
     'Vous jouez sur votre propre plateau ; le moteur répond pour l’adversaire.',
     'Du spielst auf deinem eigenen Brett; die Engine antwortet für den Gegner.',
-    'Kendi tahtanızda oynarsınız; motor rakibin yerine cevap verir.',
+    'Kendi tahtanızda oynarsınız; motor rakibin yerine oynar.',
     '你在自己的棋盘上走棋，引擎替对手走棋。',
   );
 
@@ -1000,11 +1000,11 @@ class AppStrings {
   String get pdnImportFailed => _t(
     'Не удалось разобрать PDN',
     'Could not parse the PDN',
-    'No se pudo analizar el PDN',
-    'Não foi possível analisar o PDN',
-    'Impossible d’analyser le PDN',
+    'No se pudo interpretar el PDN',
+    'Não foi possível interpretar o PDN',
+    'Impossible d’interpréter le PDN',
     'PDN konnte nicht gelesen werden',
-    'PDN çözümlenemedi',
+    'PDN ayrıştırılamadı',
     '无法解析 PDN',
   );
   String get pdnImported => _t(
@@ -1034,7 +1034,7 @@ class AppStrings {
     'Empate: a posição se repetiu três vezes',
     'Nulle : la position s’est répétée trois fois',
     'Remis: die Stellung ist dreimal vorgekommen',
-    'Berabere: konum üç kez tekrarlandı',
+    'Berabere: pozisyon üç kez tekrarlandı',
     '和棋：同一局面出现三次',
   );
   String get drawKingMoves => _t(
@@ -1042,7 +1042,7 @@ class AppStrings {
     'Draw: 15 moves by each side with kings only and no captures',
     'Tablas: 15 jugadas por bando solo con damas y sin capturas',
     'Empate: 15 jogadas de cada lado só com damas e sem capturas',
-    'Nulle : 15 coups par camp avec les dames seules et sans prise',
+    'Nulle : 15 coups par camp uniquement avec les dames et sans prise',
     'Remis: 15 Züge je Seite nur mit Damen ohne Schlagzug',
     'Berabere: her iki taraf da taş almadan yalnızca damalarla 15\'er hamle yaptı',
     '和棋：双方仅用王棋走满 15 步且无吃子',
@@ -1061,11 +1061,11 @@ class AppStrings {
     'Peshka — помощник для тренировки и анализа. Использовать подсказки или автоигру в партиях против других людей без их согласия нечестно.',
     'Peshka is a training and analysis assistant. Using hints or auto-play against other people without their consent is unfair.',
     'Peshka es un asistente de entrenamiento y análisis. Usar pistas o el autojuego contra otras personas sin su consentimiento es injusto.',
-    'Peshka é um assistente de treino e análise. Usar dicas ou o autojogo contra outras pessoas sem o consentimento delas é injusto.',
+    'Peshka é um assistente de treino e análise. Usar dicas ou o jogo automático contra outras pessoas sem o consentimento delas é injusto.',
     'Peshka est un assistant d’entraînement et d’analyse. Utiliser les indices ou le jeu automatique contre d’autres personnes sans leur accord est déloyal.',
     'Peshka ist ein Trainings- und Analysehelfer. Hinweise oder Autospiel gegen andere Personen ohne deren Zustimmung einzusetzen ist unfair.',
     'Peshka bir antrenman ve analiz yardımcısıdır. İpuçlarını veya otomatik oyun özelliğini diğer oyuncuların onayı olmadan onlara karşı kullanmak adil değildir.',
-    'Peshka 是训练与分析助手。未经对方同意而在对局中使用提示或自动走棋是不公平的。',
+    'Peshka 是训练与分析助手。未经对方同意，在与他人对局时使用提示或自动走棋是不公平的。',
   );
 
   // Settings
@@ -1094,16 +1094,16 @@ class AppStrings {
     'In “Auto” mode the side is detected from the starting layout or the majority of pieces in the bottom half of the board. If your pieces appear on top, pick your side manually.',
     'En modo “Auto” el lado se detecta por la disposición inicial o la mayoría de piezas en la mitad inferior. Si tus piezas aparecen arriba, elige tu lado manualmente.',
     'No modo “Auto”, o lado é detectado pela disposição inicial ou pela maioria das peças na metade inferior. Se suas peças aparecem em cima, escolha seu lado manualmente.',
-    'En mode « Auto », le camp est détecté par la disposition initiale ou la majorité de pièces dans la moitié basse. Si vos pièces apparaissent en haut, choisissez votre camp manuellement.',
-    'Im Modus „Auto“ wird die Seite aus der Startaufstellung oder der Mehrheit der Figuren in der unteren Brett-Hälfte erkannt. Stehen deine Figuren oben, wähle deine Seite manuell.',
-    '“Otomatik” modunda taraf, başlangıç diziliminden veya tahtanın alt yarısındaki çoğunluğa göre belirlenir. Taşlarınız üstteyse tarafınızı manuel seçin.',
+    'En mode « Auto », le camp est détecté d’après la disposition de départ ou la majorité des pièces dans la moitié inférieure. Si vos pièces apparaissent en haut, choisissez votre camp manuellement.',
+    'Im Modus „Auto“ wird die Seite aus der Startaufstellung oder der Mehrheit der Steine in der unteren Brett-Hälfte erkannt. Stehen deine Steine oben, wähle deine Seite manuell.',
+    '“Otomatik” modunda taraf, başlangıç diziliminden veya tahtanın alt yarısındaki taş çoğunluğuna göre belirlenir. Taşlarınız üstteyse tarafınızı elle seçin.',
     '在“自动”模式下，系统根据初始布局或棋盘下半部分的多数棋子判断你执哪方。如果你的棋子在顶部，请手动选择。',
   );
   String get autoPlayTitle => _t(
     'Автоигра',
     'Auto-play',
     'Autojuego',
-    'Autojogo',
+    'Jogo automático',
     'Jeu automatique',
     'Autospiel',
     'Otomatik oyun',
@@ -1112,8 +1112,8 @@ class AppStrings {
   String get autoPlaySubtitle => _t(
     'Бот сам делает ход за вас',
     'The bot plays your moves for you',
-    'El bot juega tus jugadas por ti',
-    'O bot joga suas jogadas por você',
+    'El bot hace las jugadas por ti',
+    'O bot faz suas jogadas por você',
     'Le bot joue vos coups à votre place',
     'Der Bot spielt deine Züge für dich',
     'Bot sizin yerinize oynar',
@@ -1123,10 +1123,10 @@ class AppStrings {
     'Автоигра ботом',
     'Bot auto-play',
     'Autojuego del bot',
-    'Autojogo do bot',
+    'Jogo automático do bot',
     'Jeu automatique du bot',
     'Bot-Autospiel',
-    'Bot otomatik oyunu',
+    'Bot otomatik oynatma',
     '电脑自动走棋',
   );
   String get autoPlayActiveHint => _t(
@@ -1134,17 +1134,17 @@ class AppStrings {
     'Active. It taps the move the bot recommends when it’s your turn.',
     'Activo. Toca la jugada que recomienda el bot en tu turno.',
     'Ativo. Toca a jogada que o bot recomenda na sua vez.',
-    'Active. Il touche le coup recommandé par le bot à votre tour.',
-    'Aktiv. Tippt den empfohlenen Zug des Bots, wenn du am Zug bist.',
-    'Aktif. Sıranızda botun önerdiği hamleye dokunur.',
+    'Actif. Il joue le coup recommandé par le bot lorsque c’est à votre tour.',
+    'Aktiv. Tippt den vom Bot empfohlenen Zug an, wenn du am Zug bist.',
+    'Aktif. Sıra sizdeyken botun önerdiği hamleye dokunur.',
     '已启用。轮到你时，会自动点击电脑推荐的走法。',
   );
   String get autoPlayNeedAccessibility => _t(
     'Включите службу «Peshka — автоигра» в спец. возможностях телефона.',
     'Enable the “Peshka — auto-play” service in accessibility settings.',
-    'Activa el servicio “Peshka — autojuego” en accesibilidad.',
-    'Ative o serviço “Peshka — autojogo” nas configurações de acessibilidade.',
-    'Activez le service « Peshka — jeu automatique » dans l’accessibilité.',
+    'Activa el servicio “Peshka — autojuego” en los ajustes de accesibilidad.',
+    'Ative o serviço “Peshka — jogo automático” nas configurações de acessibilidade.',
+    'Activez le service « Peshka — jeu automatique » dans les paramètres d’accessibilité.',
     'Aktiviere den Dienst „Peshka — Autospiel“ in den Barrierefreiheits-Einstellungen.',
     'Erişilebilirlik ayarlarından “Peshka — otomatik oyun” hizmetini etkinleştirin.',
     '请在无障碍设置中启用“Peshka — 自动对局”服务。',
@@ -1155,16 +1155,16 @@ class AppStrings {
     'Servicio de accesibilidad conectado',
     'Serviço de acessibilidade conectado',
     'Service d’accessibilité connecté',
-    'Barrierefreiheits-Dienst verbunden',
+    'Barrierefreiheitsdienst verbunden',
     'Erişilebilirlik hizmeti bağlı',
     '无障碍服务已连接',
   );
   String get openAccessibility => _t(
     'Открыть спец. возможности',
     'Open accessibility settings',
-    'Abrir accesibilidad',
+    'Abrir ajustes de accesibilidad',
     'Abrir acessibilidade',
-    'Ouvrir l’accessibilité',
+    'Ouvrir les paramètres d’accessibilité',
     'Barrierefreiheit öffnen',
     'Erişilebilirlik ayarlarını aç',
     '打开无障碍设置',
@@ -1173,11 +1173,11 @@ class AppStrings {
     'Бот нажимает клетки только на ходе вашей стороны и не работает, пока открыто само приложение Peshka.',
     'The bot only taps on your turn and never while the Peshka app itself is open.',
     'El bot solo toca en tu turno y nunca con la app de Peshka abierta.',
-    'O bot só toca na sua vez e nunca com o app Peshka aberto.',
-    'Le bot ne touche qu’à votre tour et jamais lorsque l’app Peshka est ouverte.',
+    'O bot só toca na sua vez e nunca enquanto o app Peshka estiver aberto.',
+    'Le bot n’appuie sur les cases qu’à votre tour et jamais lorsque l’application Peshka est ouverte.',
     'Der Bot tippt nur bei deinem Zug und nie, wenn die Peshka-App offen ist.',
-    'Bot yalnızca sıranızda dokunur ve Peshka uygulaması açıkken asla çalışmaz.',
-    '电脑只会在轮到你时点击，且 Peshka 应用打开时绝不工作。',
+    'Bot yalnızca sıra sizdeyken dokunur ve Peshka uygulaması açıkken asla çalışmaz.',
+    '电脑只会在轮到你时点击，且 Peshka 应用打开时不会运行。',
   );
   String get floatingWindows => _t(
     'Плавающие окна',
@@ -1197,14 +1197,14 @@ class AppStrings {
     'S’affichent par-dessus draughts.io',
     'Über draughts.io',
     'draughts.io üzerinde çalışır',
-    '可在 draughts.io 上方显示',
+    '可显示在 draughts.io 上层',
   );
   String get showPanelSwitch => _t(
     'Мини-окно со статусом и ходом',
     'Mini window with status and move',
     'Mini ventana con estado y jugada',
     'Mini janela com status e jogada',
-    'Mini fenêtre avec statut et coup',
+    'Mini-fenêtre avec statut et coup',
     'Mini-Fenster mit Status und Zug',
     'Durum ve hamle mini penceresi',
     '带状态和走法的迷你窗口',
@@ -1213,8 +1213,8 @@ class AppStrings {
     'Можно перетаскивать за заголовок и сворачивать',
     'Drag it by the header and collapse it',
     'Se puede arrastrar por la cabecera y contraer',
-    'Pode ser arrastrado pelo cabeçalho e recolhido',
-    'Glissez par l’en-tête et réduisez-le',
+    'Pode ser arrastada pelo cabeçalho e recolhida',
+    'Faites glisser par l’en-tête et réduisez-la',
     'Per Kopfzeile ziehbar und einklappbar',
     'Başlığından sürüklenebilir ve daraltılabilir',
     '可拖动标题栏移动并折叠',
@@ -1234,8 +1234,8 @@ class AppStrings {
     'A transparent arrow over the board; it doesn’t intercept taps',
     'Flecha transparente sobre el tablero; no intercepta toques',
     'Seta transparente sobre o tabuleiro; não intercepta toques',
-    'Flèche transparente sur le plateau ; n’intercepte pas les touches',
-    'Transparenter Pfeil über dem Brett; fängt keine Tipps ab',
+    'Flèche transparente sur le plateau ; n’intercepte pas les appuis tactiles',
+    'Transparenter Pfeil über dem Brett; blockiert keine Berührungen',
     'Tahtanın üzerinde saydam ok; dokunuşları engellemez',
     '棋盘上的透明箭头，不会拦截点击',
   );
@@ -1301,7 +1301,7 @@ class AppStrings {
     'Plus de profondeur et de temps — plus précis mais plus lent',
     'Mehr Tiefe und Zeit — genauer, aber langsamer',
     'Daha fazla derinlik ve süre — daha isabetli ama daha yavaş',
-    '深度和时间越大，越准确但越慢',
+    '深度越大、时间越长，越准确但越慢',
   );
   String get fpsLabel => _t(
     'Частота захвата экрана',
@@ -1318,7 +1318,7 @@ class AppStrings {
     'Max search depth',
     'Profundidad máxima de búsqueda',
     'Profundidade máxima de busca',
-    'Profondeur max de recherche',
+    'Profondeur maximale de recherche',
     'Maximale Suchtiefe',
     'Maksimum arama derinliği',
     '最大搜索深度',
@@ -1349,10 +1349,10 @@ class AppStrings {
     'Язык интерфейса и панели поверх игры',
     'Interface and overlay panel language',
     'Idioma de la interfaz y del panel superpuesto',
-    'Idioma da interface e do painel sobreposto',
-    'Langue de l’interface et du panneau',
+    'Idioma da interface e do painel flutuante',
+    'Langue de l’interface et du panneau flottant',
     'Sprache der Oberfläche und des Overlay-Panels',
-    'Arayüz ve üst panel dili',
+    'Arayüz ve yüzen panel dili',
     '界面和悬浮面板语言',
   );
   String get sideAuto =>
@@ -1394,7 +1394,7 @@ class AppStrings {
     'Botones del panel flotante',
     'Botões do painel flutuante',
     'Boutons du panneau flottant',
-    'Tasten des Floating-Panels',
+    'Schaltflächen des schwebenden Panels',
     'Yüzen panel düğmeleri',
     '悬浮面板按钮',
   );
@@ -1413,7 +1413,7 @@ class AppStrings {
     'Drag the panel',
     'Arrastrar el panel',
     'Arrastar o painel',
-    'Déplacer le panneau',
+    'Faire glisser le panneau',
     'Panel verschieben',
     'Paneli sürükle',
     '拖动面板',
@@ -1433,8 +1433,8 @@ class AppStrings {
     'Switch whose turn it is',
     'Cambiar el turno',
     'Alternar a vez',
-    'Changer le tour',
-    'Zug wechseln',
+    'Changer qui joue',
+    'Am Zug wechseln',
     'Sırayı değiştir',
     '切换行棋方',
   );
@@ -1443,7 +1443,7 @@ class AppStrings {
     'Open the Peshka app',
     'Abrir la app Peshka',
     'Abrir o app Peshka',
-    'Ouvrir l’app Peshka',
+    'Ouvrir l’application Peshka',
     'Peshka-App öffnen',
     'Peshka uygulamasını aç',
     '打开 Peshka 应用',
@@ -1473,7 +1473,7 @@ class AppStrings {
     'The panel shows status, your side, whose turn it is, the recommendation, evaluation and search depth.',
     'El panel muestra el estado, tu lado, el turno, la recomendación, la evaluación y la profundidad de búsqueda.',
     'O painel mostra o status, o seu lado, a vez, a recomendação, a avaliação e a profundidade da busca.',
-    'Le panneau affiche le statut, votre côté, le tour, la recommandation, l’évaluation et la profondeur de recherche.',
+    'Le panneau affiche le statut, votre côté, le tour de jeu, la recommandation, l’évaluation et la profondeur de recherche.',
     'Das Panel zeigt Status, deine Seite, Zug, Empfehlung, Bewertung und Suchtiefe.',
     'Panel durumu, tarafınızı, sırayı, öneriyi, değerlendirmeyi ve arama derinliğini gösterir.',
     '面板显示状态、你执哪方、行棋方、推荐走法、评估和搜索深度。',
@@ -1481,8 +1481,8 @@ class AppStrings {
   String get pieceWhiteMan => _t(
     'Белая простая',
     'White man',
-    'Pieza blanca',
-    'Peça branca',
+    'Ficha blanca',
+    'Peça simples branca',
     'Pion blanc',
     'Weißer Stein',
     'Beyaz taş',
@@ -1496,13 +1496,13 @@ class AppStrings {
     'Dame blanche',
     'Weiße Dame',
     'Beyaz dama',
-    '白王',
+    '白王棋',
   );
   String get pieceBlackMan => _t(
     'Чёрная простая',
     'Black man',
-    'Pieza negra',
-    'Peça preta',
+    'Ficha negra',
+    'Peça simples preta',
     'Pion noir',
     'Schwarzer Stein',
     'Siyah taş',
@@ -1516,7 +1516,7 @@ class AppStrings {
     'Dame noire',
     'Schwarze Dame',
     'Siyah dama',
-    '黑王',
+    '黑王棋',
   );
   String get pieceEmpty =>
       _t('Пусто', 'Empty', 'Vacío', 'Vazio', 'Vide', 'Leer', 'Boş', '空');
@@ -1525,9 +1525,9 @@ class AppStrings {
     'manual',
     'manual',
     'manual',
-    'manuel',
+    'en manuel',
     'manuell',
-    'manuel',
+    'elle',
     '手动',
   );
   String get presetFiveMinutes => _t(
@@ -1559,6 +1559,98 @@ class AppStrings {
     'Maximale Genauigkeit',
     'Maksimum doğruluk',
     '最高精度',
+  );
+
+  // Updates
+  String get updateTitle => _t(
+    'Обновления',
+    'Updates',
+    'Actualizaciones',
+    'Atualizações',
+    'Mises à jour',
+    'Updates',
+    'Güncellemeler',
+    '更新',
+  );
+  String get updateSubtitle => _t(
+    'Проверка новой версии через GitHub',
+    'Check for a new version on GitHub',
+    'Comprobar si hay una versión nueva en GitHub',
+    'Verificar se há uma nova versão no GitHub',
+    'Vérifier s’il existe une nouvelle version sur GitHub',
+    'Prüft auf GitHub, ob eine neue Version verfügbar ist',
+    'GitHub üzerinden yeni sürümü denetle',
+    '通过 GitHub 检查新版本',
+  );
+  String get checkUpdates => _t(
+    'Проверить обновления',
+    'Check for updates',
+    'Buscar actualizaciones',
+    'Verificar atualizações',
+    'Vérifier les mises à jour',
+    'Nach Updates suchen',
+    'Güncellemeleri kontrol et',
+    '检查更新',
+  );
+  String get checkingUpdates => _t(
+    'Проверка…',
+    'Checking…',
+    'Comprobando…',
+    'Verificando…',
+    'Vérification…',
+    'Suche…',
+    'Kontrol ediliyor…',
+    '正在检查…',
+  );
+  String get upToDate => _t(
+    'У вас последняя версия ({1}).',
+    'You have the latest version ({1}).',
+    'Tienes la última versión ({1}).',
+    'Você está na versão mais recente ({1}).',
+    'Votre version est à jour ({1}).',
+    'Du hast die neueste Version ({1}).',
+    'En güncel sürümü kullanıyorsunuz ({1}).',
+    '已是最新版本（{1}）。',
+  );
+  String get updateAvailable => _t(
+    'Доступна версия {1}.',
+    'Version {1} is available.',
+    'Está disponible la versión {1}.',
+    'A versão {1} está disponível.',
+    'La version {1} est disponible.',
+    'Version {1} ist verfügbar.',
+    '{1} sürümü mevcut.',
+    '发现新版本：{1}。',
+  );
+  String get downloadApk => _t(
+    'Скачать APK',
+    'Download APK',
+    'Descargar APK',
+    'Baixar APK',
+    'Télécharger l’APK',
+    'APK herunterladen',
+    'APK’yı indir',
+    '下载 APK',
+  );
+  String get openRelease => _t(
+    'Открыть релиз на GitHub',
+    'Open release on GitHub',
+    'Abrir la versión en GitHub',
+    'Abrir versão no GitHub',
+    'Ouvrir la version sur GitHub',
+    'Release auf GitHub öffnen',
+    'GitHub’daki sürümü aç',
+    '打开 GitHub 发布页',
+  );
+  String get updateCheckFailed => _t(
+    'Не удалось проверить обновления',
+    'Could not check for updates',
+    'No se pudo comprobar si hay actualizaciones',
+    'Não foi possível verificar atualizações',
+    'Impossible de vérifier les mises à jour',
+    'Updates konnten nicht geprüft werden',
+    'Güncellemeler kontrol edilemedi',
+    '无法检查更新',
   );
 
   // Status mapping (native sends English keys; we display localized text).
@@ -1667,9 +1759,9 @@ class AppStrings {
       _ => _t(
         'не определены',
         'unknown',
-        'desconocidas',
-        'desconhecidas',
-        'indéterminés',
+        'desconocido',
+        'desconhecido',
+        'indéterminé',
         'unbekannt',
         'bilinmiyor',
         '未知',
@@ -1703,7 +1795,7 @@ class AppStrings {
       'Posição estável',
       'Position stable',
       'Stellung stabil',
-      'Konum sabit',
+      'Pozisyon sabit',
       '局面稳定',
     ),
     'uncertain' => _t(
@@ -1714,7 +1806,7 @@ class AppStrings {
       'Reconnaissance incertaine',
       'Unsichere Erkennung',
       'Belirsiz tanıma',
-      '识别不确定',
+      '识别结果不确定',
     ),
     'searching' => _t(
       'Поиск доски',
@@ -1722,7 +1814,7 @@ class AppStrings {
       'Buscando el tablero',
       'Procurando o tabuleiro',
       'Recherche du plateau',
-      'Suche Brett',
+      'Suche nach dem Brett',
       'Tahta aranıyor',
       '正在寻找棋盘',
     ),

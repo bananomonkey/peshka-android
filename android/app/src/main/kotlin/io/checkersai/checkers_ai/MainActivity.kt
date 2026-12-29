@@ -85,6 +85,9 @@ class MainActivity : FlutterActivity(), EventChannel.StreamHandler {
                         val url = call.arguments as? String ?: ""
                         result.success(openExternalUrl(url))
                     }
+                    "checkForUpdate" -> {
+                        UpdateChecker.check(this) { payload -> result.success(payload) }
+                    }
                     "offlineLegalMoves" -> {
                         val map = call.arguments as? Map<*, *>
                         val cells = map?.get("cells") as? String ?: ""
@@ -115,7 +118,7 @@ class MainActivity : FlutterActivity(), EventChannel.StreamHandler {
     }
 
     private fun openExternalUrl(url: String): Boolean {
-        if (!url.startsWith("https://draughts.io")) return false
+        if (!UpdateLogic.isAllowedExternalUrl(url)) return false
         return try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
             true

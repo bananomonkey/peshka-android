@@ -16,6 +16,7 @@ abstract class AnalysisBridge {
   Future<bool> openAccessibilitySettings();
   Future<void> setLanguage(String code);
   Future<bool> openUrl(String url);
+  Future<String> checkForUpdate();
   Future<String> offlineLegalMoves(String cells, String turn);
   Future<String> offlineBestMove(
     String cells,
@@ -95,6 +96,12 @@ class NativeAnalysisBridge implements AnalysisBridge {
   Future<bool> openUrl(String url) async {
     final result = await _control.invokeMethod<bool>('openUrl', url);
     return result ?? false;
+  }
+
+  @override
+  Future<String> checkForUpdate() async {
+    final result = await _control.invokeMethod<String>('checkForUpdate');
+    return result ?? '{"ok":false,"error":"empty response"}';
   }
 
   @override

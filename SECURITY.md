@@ -34,5 +34,6 @@ sha256sum Peshka-1.1.1.apk
 `Peshka-1.1.1.apk` is signed with the standard Android debug key (this is a sideloaded, open-source build, not a
 Google Play release) using the same key as 1.0.0, so it installs over it. You can inspect the signer with
 `apksigner verify --print-certs Peshka-1.1.1.apk`, and verify the requested permissions with
-`aapt2 dump permissions Peshka-1.1.1.apk` — there is no `INTERNET` permission. You can always rebuild the APK
-from the tagged source as described in the README.
+`aapt2 dump permissions Peshka-1.1.1.apk` — the 1.1.1 APK has no `INTERNET` permission. Builds from 1.2.0 add
+`INTERNET` only for the manual GitHub update check in Settings (user-initiated, allowlisted URLs, no background
+requests); see `PRIVACY.md`. You can always rebuild the APK from the tagged source as described in the README.

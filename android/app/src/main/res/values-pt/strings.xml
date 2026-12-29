@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_label">Peshka — autojogo</string>
-    <string name="accessibility_service_description">O autojogo do Peshka toca as casas do tabuleiro com a jogada que o bot recomenda para o seu lado. Funciona apenas com o autojogo ativado e nunca toca dentro do próprio app Peshka.</string>
+    <string name="accessibility_service_label">Peshka — jogo automático</string>
+    <string name="accessibility_service_description">O jogo automático do Peshka toca nas casas do tabuleiro para fazer a jogada que o bot recomenda para o seu lado. Funciona apenas com o jogo automático ativado e nunca toca no próprio app Peshka.</string>
 </resources>

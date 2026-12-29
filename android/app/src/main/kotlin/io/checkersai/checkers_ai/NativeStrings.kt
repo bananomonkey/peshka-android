@@ -106,8 +106,8 @@ object NativeStrings {
         "statusRecognitionFailed" to mapOf(
             "ru" to "Не удалось распознать позицию", "en" to "Failed to recognize the position",
             "es" to "No se pudo reconocer la posición", "pt" to "Não foi possível reconhecer a posição",
-            "fr" to "Impossible de reconnaître la position", "de" to "Position konnte nicht erkannt werden",
-            "tr" to "Konum tanınamadı",
+            "fr" to "Impossible de reconnaître la position", "de" to "Stellung konnte nicht erkannt werden",
+            "tr" to "Pozisyon tanınamadı",
             "zh" to "无法识别局面"
         ),
         "engineErrorMsg" to mapOf(
@@ -129,118 +129,118 @@ object NativeStrings {
             "zh" to "黑方"
         ),
         "sideUnknown" to mapOf(
-            "ru" to "не определены", "en" to "unknown", "es" to "desconocidas",
-            "pt" to "desconhecidas", "fr" to "indéterminés", "de" to "unbekannt",
+            "ru" to "не определены", "en" to "unknown", "es" to "desconocido",
+            "pt" to "desconhecido", "fr" to "indéterminé", "de" to "unbekannt",
             "tr" to "bilinmiyor",
             "zh" to "未知"
         ),
         "panelSideAuto" to mapOf(
             "ru" to "Сторона: авто ({1})", "en" to "Side: auto ({1})",
             "es" to "Lado: auto ({1})", "pt" to "Lado: auto ({1})",
-            "fr" to "Côté: auto ({1})", "de" to "Seite: auto ({1})", "tr" to "Taraf: otomatik ({1})",
+            "fr" to "Côté : auto ({1})", "de" to "Seite: auto ({1})", "tr" to "Taraf: otomatik ({1})",
             "zh" to "你执哪方：自动（{1}）"
         ),
         "panelSide" to mapOf(
             "ru" to "Сторона: {1}", "en" to "Side: {1}",
             "es" to "Lado: {1}", "pt" to "Lado: {1}",
-            "fr" to "Côté: {1}", "de" to "Seite: {1}", "tr" to "Taraf: {1}",
+            "fr" to "Côté : {1}", "de" to "Seite: {1}", "tr" to "Taraf: {1}",
             "zh" to "你执哪方：{1}"
         ),
         "turnChoose" to mapOf(
             "ru" to "Очередь: выберите в приложении", "en" to "Turn: choose in the app",
             "es" to "Turno: elige en la app", "pt" to "Vez: escolha no app",
-            "fr" to "Tour: choisissez dans l'app", "de" to "Zug: in der App wählen",
+            "fr" to "Trait : choisissez dans l'application", "de" to "Am Zug: in der App wählen",
             "tr" to "Sıra: uygulamada seçin",
-            "zh" to "轮到：请在应用中选择"
+            "zh" to "行棋方：请在应用中选择"
         ),
         "turnLabel" to mapOf(
             "ru" to "Очередь: {1}", "en" to "Turn: {1}",
             "es" to "Turno: {1}", "pt" to "Vez: {1}",
-            "fr" to "Tour: {1}", "de" to "Zug: {1}", "tr" to "Sıra: {1}",
-            "zh" to "轮到：{1}"
+            "fr" to "Trait : {1}", "de" to "Am Zug: {1}", "tr" to "Sıra: {1}",
+            "zh" to "行棋方：{1}"
         ),
         "moveHidden" to mapOf(
             "ru" to "Ход: скрыт (ход соперника)", "en" to "Move: hidden (opponent's turn)",
             "es" to "Jugada: oculta (turno del rival)", "pt" to "Jogada: oculta (vez do adversário)",
-            "fr" to "Coup: masqué (tour adverse)", "de" to "Zug: versteckt (Gegner am Zug)",
+            "fr" to "Coup : masqué (tour de l'adversaire)", "de" to "Zug: versteckt (Gegner am Zug)",
             "tr" to "Hamle: gizli (rakibin sırası)",
             "zh" to "走法：已隐藏（轮到对手）"
         ),
         "moveLabel" to mapOf(
             "ru" to "Ход: {1}", "en" to "Move: {1}",
             "es" to "Jugada: {1}", "pt" to "Jogada: {1}",
-            "fr" to "Coup: {1}", "de" to "Zug: {1}", "tr" to "Hamle: {1}",
+            "fr" to "Coup : {1}", "de" to "Zug: {1}", "tr" to "Hamle: {1}",
             "zh" to "走法：{1}"
         ),
         "moveSearch" to mapOf(
             "ru" to "Ход: поиск…", "en" to "Move: searching…",
-            "es" to "Jugada: buscando…", "pt" to "Jogada: pesquisando…",
-            "fr" to "Coup: recherche…", "de" to "Zug: Suche…", "tr" to "Hamle: aranıyor…",
+            "es" to "Jugada: buscando…", "pt" to "Jogada: procurando…",
+            "fr" to "Coup : recherche…", "de" to "Zug: Suche…", "tr" to "Hamle: aranıyor…",
             "zh" to "走法：搜索中…"
         ),
         "moveEngineError" to mapOf(
             "ru" to "Ход: ошибка движка", "en" to "Move: engine error",
             "es" to "Jugada: error del motor", "pt" to "Jogada: erro do motor",
-            "fr" to "Coup: erreur du moteur", "de" to "Zug: Engine-Fehler",
+            "fr" to "Coup : erreur du moteur", "de" to "Zug: Engine-Fehler",
             "tr" to "Hamle: motor hatası",
             "zh" to "走法：引擎错误"
         ),
         "moveNone" to mapOf(
             "ru" to "Ход: —", "en" to "Move: —", "es" to "Jugada: —", "pt" to "Jogada: —",
-            "fr" to "Coup: —", "de" to "Zug: —", "tr" to "Hamle: —",
+            "fr" to "Coup : —", "de" to "Zug: —", "tr" to "Hamle: —",
             "zh" to "走法：—"
         ),
         "summaryOpponent" to mapOf(
             "ru" to "ход соперника", "en" to "opponent's turn", "es" to "turno del rival",
-            "pt" to "vez do adversário", "fr" to "tour adverse", "de" to "Gegner am Zug",
+            "pt" to "vez do adversário", "fr" to "tour de l'adversaire", "de" to "Gegner am Zug",
             "tr" to "rakibin sırası",
             "zh" to "轮到对手"
         ),
         "summarySearch" to mapOf(
-            "ru" to "поиск…", "en" to "searching…", "es" to "buscando…", "pt" to "pesquisando…",
+            "ru" to "поиск…", "en" to "searching…", "es" to "buscando…", "pt" to "procurando…",
             "fr" to "recherche…", "de" to "Suche…", "tr" to "aranıyor…",
             "zh" to "搜索中…"
         ),
         "evalLabel" to mapOf(
             "ru" to "Оценка: {1}", "en" to "Score: {1}",
             "es" to "Evaluación: {1}", "pt" to "Avaliação: {1}",
-            "fr" to "Évaluation: {1}", "de" to "Bewertung: {1}", "tr" to "Değerlendirme: {1}",
+            "fr" to "Évaluation : {1}", "de" to "Bewertung: {1}", "tr" to "Değerlendirme: {1}",
             "zh" to "评估：{1}"
         ),
         "evalMate" to mapOf(
             "ru" to "Оценка: мат", "en" to "Score: mate", "es" to "Evaluación: mate",
-            "pt" to "Avaliação: mate", "fr" to "Évaluation: mat", "de" to "Bewertung: Matt",
+            "pt" to "Avaliação: mate", "fr" to "Évaluation : mat", "de" to "Bewertung: Matt",
             "tr" to "Değerlendirme: mat",
-            "zh" to "评估：将杀"
+            "zh" to "评估：绝杀"
         ),
         "evalNone" to mapOf(
             "ru" to "Оценка: —", "en" to "Score: —", "es" to "Evaluación: —",
-            "pt" to "Avaliação: —", "fr" to "Évaluation: —", "de" to "Bewertung: —",
+            "pt" to "Avaliação: —", "fr" to "Évaluation : —", "de" to "Bewertung: —",
             "tr" to "Değerlendirme: —",
             "zh" to "评估：—"
         ),
         "depthLabel" to mapOf(
             "ru" to "Глубина: {1} · {2} мс", "en" to "Depth: {1} · {2} ms",
             "es" to "Profundidad: {1} · {2} ms", "pt" to "Profundidade: {1} · {2} ms",
-            "fr" to "Profondeur: {1} · {2} ms", "de" to "Tiefe: {1} · {2} ms",
+            "fr" to "Profondeur : {1} · {2} ms", "de" to "Tiefe: {1} · {2} ms",
             "tr" to "Derinlik: {1} · {2} ms",
             "zh" to "深度：{1} · {2} 毫秒"
         ),
         "depthLabelShort" to mapOf(
             "ru" to "Глубина: {1}", "en" to "Depth: {1}", "es" to "Profundidad: {1}",
-            "pt" to "Profundidade: {1}", "fr" to "Profondeur: {1}", "de" to "Tiefe: {1}",
+            "pt" to "Profundidade: {1}", "fr" to "Profondeur : {1}", "de" to "Tiefe: {1}",
             "tr" to "Derinlik: {1}",
             "zh" to "深度：{1}"
         ),
         "depthNone" to mapOf(
             "ru" to "Глубина: —", "en" to "Depth: —", "es" to "Profundidad: —",
-            "pt" to "Profundidade: —", "fr" to "Profondeur: —", "de" to "Tiefe: —",
+            "pt" to "Profundidade: —", "fr" to "Profondeur : —", "de" to "Tiefe: —",
             "tr" to "Derinlik: —",
             "zh" to "深度：—"
         ),
         "cdDrag" to mapOf(
             "ru" to "Перетащить панель", "en" to "Drag panel", "es" to "Arrastrar panel",
-            "pt" to "Arrastar painel", "fr" to "Glisser le panneau", "de" to "Panel ziehen",
+            "pt" to "Arrastar o painel", "fr" to "Faire glisser le panneau", "de" to "Panel ziehen",
             "tr" to "Paneli sürükle",
             "zh" to "拖动面板"
         ),
@@ -254,24 +254,24 @@ object NativeStrings {
         "cdFlip" to mapOf(
             "ru" to "Переключить очередь хода", "en" to "Switch turn",
             "es" to "Cambiar turno", "pt" to "Alternar vez",
-            "fr" to "Changer le tour", "de" to "Zug wechseln", "tr" to "Sırayı değiştir",
+            "fr" to "Changer qui joue", "de" to "Am Zug wechseln", "tr" to "Sırayı değiştir",
             "zh" to "切换行棋方"
         ),
         "cdOpen" to mapOf(
             "ru" to "Открыть приложение", "en" to "Open app",
             "es" to "Abrir la app", "pt" to "Abrir o app",
-            "fr" to "Ouvrir l'app", "de" to "App öffnen", "tr" to "Uygulamayı aç",
+            "fr" to "Ouvrir l'application", "de" to "App öffnen", "tr" to "Uygulamayı aç",
             "zh" to "打开应用"
         ),
         "cdRestart" to mapOf(
             "ru" to "Перезапустить распознавание", "en" to "Restart recognition",
-            "es" to "Reiniciar reconocimiento", "pt" to "Reiniciar reconhecimento",
+            "es" to "Reiniciar reconocimiento", "pt" to "Reiniciar o reconhecimento",
             "fr" to "Relancer la reconnaissance", "de" to "Erkennung neu starten",
             "tr" to "Tanımayı yeniden başlat", "zh" to "重新开始识别"
         ),
         "cdStop" to mapOf(
             "ru" to "Остановить анализ", "en" to "Stop analysis",
-            "es" to "Detener análisis", "pt" to "Parar análise",
+            "es" to "Detener análisis", "pt" to "Parar a análise",
             "fr" to "Arrêter l'analyse", "de" to "Analyse stoppen", "tr" to "Analizi durdur",
             "zh" to "停止分析"
         ),
@@ -307,9 +307,9 @@ object NativeStrings {
         "errOverlay" to mapOf(
             "ru" to "Нет разрешения на показ поверх других окон",
             "en" to "No permission to draw over other apps",
-            "es" to "Sin permiso para dibujar sobre otras apps",
-            "pt" to "Sem permissão para desenhar sobre outros apps",
-            "fr" to "Pas d'autorisation de superposer aux autres applications",
+            "es" to "Sin permiso para mostrarse sobre otras apps",
+            "pt" to "Sem permissão para exibir sobre outros apps",
+            "fr" to "Pas d'autorisation d'afficher par-dessus les autres applications",
             "de" to "Keine Berechtigung, über anderen Apps zu zeichnen",
             "tr" to "Diğer uygulamaların üzerinde gösterme izni yok",
             "zh" to "没有悬浮窗权限"
@@ -330,7 +330,7 @@ object NativeStrings {
             "es" to "No se pudieron mostrar las ventanas flotantes: {1}",
             "pt" to "Não foi possível mostrar as janelas flutuantes: {1}",
             "fr" to "Impossible d'afficher les fenêtres flottantes : {1}",
-            "de" to "Fenster konnten nicht angezeigt werden: {1}",
+            "de" to "Schwebende Fenster konnten nicht angezeigt werden: {1}",
             "tr" to "Yüzen pencereler gösterilemedi: {1}",
             "zh" to "无法显示悬浮窗：{1}"
         ),
@@ -350,16 +350,16 @@ object NativeStrings {
             "es" to "No se pudo cambiar el tamaño de la captura: {1}",
             "pt" to "Não foi possível redimensionar a captura: {1}",
             "fr" to "Impossible de redimensionner la capture : {1}",
-            "de" to "Aufnahme konnte nicht skaliert werden: {1}",
+            "de" to "Größe der Aufnahme konnte nicht geändert werden: {1}",
             "tr" to "Yakalama yeniden boyutlandırılamadı: {1}",
-            "zh" to "无法调整捕获尺寸：{1}"
+            "zh" to "无法调整录制尺寸：{1}"
         ),
         "errFrame" to mapOf(
             "ru" to "Сбой захвата кадра: {1}", "en" to "Frame capture failure: {1}",
             "es" to "Fallo al capturar el fotograma: {1}", "pt" to "Falha ao capturar o quadro: {1}",
-            "fr" to "Échec de capture d'image : {1}", "de" to "Bildaufnahme fehlgeschlagen: {1}",
+            "fr" to "Échec de la capture d'image : {1}", "de" to "Bildaufnahme fehlgeschlagen: {1}",
             "tr" to "Kare yakalama hatası: {1}",
-            "zh" to "帧捕获失败：{1}"
+            "zh" to "帧采集失败：{1}"
         ),
         "errUnexpectedFormat" to mapOf(
             "ru" to "Неожиданный формат кадра (pixelStride={1})",
@@ -369,26 +369,26 @@ object NativeStrings {
             "fr" to "Format d'image inattendu (pixelStride={1})",
             "de" to "Unerwartetes Bildformat (pixelStride={1})",
             "tr" to "Beklenmeyen kare biçimi (pixelStride={1})",
-            "zh" to "意外的帧格式（pixelStride={1}）"
+            "zh" to "帧格式异常（pixelStride={1}）"
         ),
         "errIncomplete" to mapOf(
             "ru" to "Неполный кадр захвата", "en" to "Incomplete capture frame",
             "es" to "Fotograma de captura incompleto", "pt" to "Quadro de captura incompleto",
-            "fr" to "Image de capture incomplète", "de" to "Unvollständiges Bild",
+            "fr" to "Image capturée incomplète", "de" to "Unvollständiges Aufnahmebild",
             "tr" to "Eksik yakalama karesi",
-            "zh" to "捕获帧不完整"
+            "zh" to "采集帧不完整"
         ),
         "errBadArgs" to mapOf(
             "ru" to "Ожидается JSON-строка настроек", "en" to "Expected a JSON settings string",
-            "es" to "Se esperaba una cadena JSON de ajustes", "pt" to "Esperava-se uma string JSON de ajustes",
+            "es" to "Se esperaba una cadena JSON de ajustes", "pt" to "Era esperada uma string JSON de configurações",
             "fr" to "Chaîne JSON de paramètres attendue", "de" to "JSON-String erwartet",
             "tr" to "JSON ayar dizesi bekleniyor",
-            "zh" to "应为 JSON 设置字符串"
+            "zh" to "应为 JSON 格式的设置字符串"
         ),
         "errBadPosition" to mapOf(
             "ru" to "Некорректная позиция", "en" to "Invalid position",
             "es" to "Posición no válida", "pt" to "Posição inválida",
-            "fr" to "Position invalide", "de" to "Ungültige Stellung", "tr" to "Geçersiz konum",
+            "fr" to "Position invalide", "de" to "Ungültige Stellung", "tr" to "Geçersiz pozisyon",
             "zh" to "无效局面"
         ),
         "errGeneric" to mapOf(

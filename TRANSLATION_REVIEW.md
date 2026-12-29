@@ -1,9 +1,11 @@
 # Native-speaker translation review
 
 Peshka is translated into 8 interface languages: `ru`, `en`, `es`, `pt`, `fr`, `de`, `tr`, `zh`.
-`ru` and `en` are the reference languages; the other six (`zh`, `es`, `pt`, `fr`, `de`, `tr`) were written
-without a native-speaker review yet. Native speakers are invited to check wording, grammar and draughts
-terminology and send fixes as a pull request or a comment on the language issue.
+`ru` and `en` are the reference languages. The other six (`zh`, `es`, `pt`, `fr`, `de`, `tr`) still need
+native-speaker confirmation. An AI/self-review pass on 2026-12-29 fixed grammar, draughts terminology and
+cross-layer consistency in all six and added the update-check strings, but AI review is not a substitute for
+a native speaker. Native speakers are invited to check wording, grammar and draughts terminology and send
+fixes as a pull request or a comment on the language issue.
 
 This page is the checklist for that review. It is linked from [issue #1](https://github.com/bananomonkey/peshka-android/issues/1)
 and from [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -31,6 +33,9 @@ falls back to Russian when a language is missing, but tests and users expect eve
    accessibility service description.
 6. **New offline/fair-play strings** — pay special attention to the latest strings: undo, save/resume, PDN
    export/import, draw reasons (`drawRepetition`, `drawKingMoves`), `fairPlayTitle`, `fairPlayNote`.
+7. **Update-check strings** — `updateTitle`, `updateSubtitle`, `checkUpdates`, `checkingUpdates`, `upToDate`,
+   `updateAvailable`, `downloadApk`, `openRelease`, `updateCheckFailed` (Flutter UI only; `localNote` also
+   explains that the internet is used only for this check).
 
 ## Reference glossary
 
@@ -49,19 +54,19 @@ falls back to Russian when a language is missing, but tests and users expect eve
 
 ## Status
 
-| Language | Code | Native-speaker review | Tracking issue |
-|---|---|---|---|
-| Russian | `ru` | reference | — |
-| English | `en` | reference | — |
-| Simplified Chinese | `zh` | reviewed by @chinalaunchkit (2026-12-29) | [#2](https://github.com/bananomonkey/peshka-android/issues/2) |
-| Spanish | `es` | needed | [#3](https://github.com/bananomonkey/peshka-android/issues/3) |
-| Portuguese | `pt` | needed | [#4](https://github.com/bananomonkey/peshka-android/issues/4) |
-| French | `fr` | needed | [#5](https://github.com/bananomonkey/peshka-android/issues/5) |
-| German | `de` | needed | [#6](https://github.com/bananomonkey/peshka-android/issues/6) |
-| Turkish | `tr` | source-text suggestions by @AKM-8byte (2026-12-25, AI-assisted); layout check pending | [#7](https://github.com/bananomonkey/peshka-android/issues/7) |
+| Language | Code | Native-speaker review | AI/self wording pass (not native review) | Tracking issue |
+|---|---|---|---|---|
+| Russian | `ru` | reference | — | — |
+| English | `en` | reference | — | — |
+| Simplified Chinese | `zh` | reviewed by @chinalaunchkit (2026-12-29) | 2026-12-29: consistency pass; update strings added | [#2](https://github.com/bananomonkey/peshka-android/issues/2) |
+| Spanish | `es` | needed | 2026-12-29: grammar, draughts terms, layer/overlay wording; update strings added | [#3](https://github.com/bananomonkey/peshka-android/issues/3) |
+| Portuguese | `pt` | needed | 2026-12-29: agreement, plural/verb, "jogo automático" wording; update strings added | [#4](https://github.com/bananomonkey/peshka-android/issues/4) |
+| French | `fr` | needed | 2026-12-29: typography, `Trait`, articles/agreement, tap wording; update strings added | [#5](https://github.com/bananomonkey/peshka-android/issues/5) |
+| German | `de` | needed | 2026-12-29: `Am Zug`, `Umwandlung zur Dame`, `Stein`, overlay wording; update strings added | [#6](https://github.com/bananomonkey/peshka-android/issues/6) |
+| Turkish | `tr` | needed; source-text suggestions by @AKM-8byte (2026-12-25, AI-assisted) | 2026-12-29: suffix/grammar, `Pozisyon`, `sıra sizde`; update strings added | [#7](https://github.com/bananomonkey/peshka-android/issues/7) |
 
 When a language has been reviewed by a native speaker, add the reviewer's name/handle and date here and close
-the language issue.
+the language issue. AI/self wording passes are not native-speaker reviews and do not close the issues.
 
 ## Review checklist (copy into a pull request or issue comment)
 
@@ -71,6 +76,8 @@ the language issue.
 - [ ] New strings (`undoMove`, `saveGame`, `resumeGame`, `exportPdn`, `importPdn`, `pdnExportTitle`,
       `pdnImportTitle`, `pdnCopied`, `pdnImportFailed`, `pdnImported`, `drawPill`, `drawRepetition`,
       `drawKingMoves`, `fairPlayTitle`, `fairPlayNote`) reviewed.
+- [ ] Update-check strings (`updateTitle`, `updateSubtitle`, `checkUpdates`, `checkingUpdates`, `upToDate`,
+      `updateAvailable`, `downloadApk`, `openRelease`, `updateCheckFailed`) reviewed.
 - [ ] Checked on a 360 dp wide screen (or with the Flutter widget tests) for clipping and overflow.
 - [ ] `dart analyze lib test` and `flutter test` pass after the changes.
 - [ ] All 8 translations were updated together for any new or renamed string.

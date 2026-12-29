@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="accessibility_service_label">Peshka — otomatik oyun</string>
-    <string name="accessibility_service_description">Peshka, otomatik oyun etkin olduğunda botun tarafınız için önerdiği hamleyi yapmak üzere tahta karelerine dokunur. Peshka uygulamasının içinde hiçbir zaman dokunmaz.</string>
+    <string name="accessibility_service_description">Peshka, yalnızca otomatik oyun etkin olduğunda botun tarafınız için önerdiği hamleyi yapmak üzere tahta karelerine dokunur. Peshka uygulamasının içinde hiçbir zaman dokunmaz.</string>
 </resources>

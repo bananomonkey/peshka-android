@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -416,6 +418,7 @@ class SettingsScreen extends ConsumerWidget {
             ],
           ),
         ),
+        const _UpdateCard(),
       ],
     );
   }
@@ -530,4 +533,148 @@ class _PerfPreset {
   final int fps;
   final int depth;
   final int timeMs;
+}
+
+class _UpdateCard extends ConsumerStatefulWidget {
+  const _UpdateCard();
+
+  @override
+  ConsumerState<_UpdateCard> createState() => _UpdateCardState();
+}
+
+class _UpdateCardState extends ConsumerState<_UpdateCard> {
+  bool _checking = false;
+  bool _failed = false;
+  String? _latestVersion;
+  bool _updateAvailable = false;
+  String _apkUrl = '';
+  String _releaseUrl = '';
+
+  Future<void> _check() async {
+    if (_checking) return;
+    setState(() {
+      _checking = true;
+      _failed = false;
+    });
+    String raw;
+    try {
+      raw = await ref.read(analysisBridgeProvider).checkForUpdate();
+    } catch (_) {
+      raw = '{"ok":false}';
+    }
+    Map<String, dynamic>? data;
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) data = Map<String, dynamic>.from(decoded);
+    } catch (_) {
+      data = null;
+    }
+    if (!mounted) return;
+    final result = data;
+    setState(() {
+      _checking = false;
+      if (result == null || result['ok'] != true) {
+        _failed = true;
+        return;
+      }
+      _failed = false;
+      _latestVersion = (result['latestVersion']?.toString() ?? '').trim();
+      _updateAvailable = result['updateAvailable'] == true;
+      _apkUrl = result['apkUrl']?.toString() ?? '';
+      final release = result['releaseUrl']?.toString() ?? '';
+      _releaseUrl = release.isNotEmpty
+          ? release
+          : 'https://github.com/bananamonkey/peshka-android/releases';
+    });
+  }
+
+  Future<void> _open(String url) async {
+    final strings = ref.read(stringsProvider);
+    var ok = false;
+    try {
+      ok = await ref.read(analysisBridgeProvider).openUrl(url);
+    } catch (_) {
+      ok = false;
+    }
+    if (!mounted) return;
+    if (!ok) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(strings.noticeOpenBrowserFailed)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = ref.watch(stringsProvider);
+    return AppCard(
+      key: const ValueKey('update_card'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionTitle(strings.updateTitle, subtitle: strings.updateSubtitle),
+          if (_failed) ...[
+            Text(
+              strings.updateCheckFailed,
+              style: const TextStyle(color: kDanger, fontSize: 13),
+            ),
+            const SizedBox(height: 8),
+          ] else if (_latestVersion != null && !_updateAvailable) ...[
+            Text(
+              strings.upToDate.replaceAll('{1}', _latestVersion!),
+              style: const TextStyle(color: kSuccess, fontSize: 13),
+            ),
+            const SizedBox(height: 8),
+          ] else if (_latestVersion != null && _updateAvailable) ...[
+            Text(
+              strings.updateAvailable.replaceAll('{1}', _latestVersion!),
+              style: const TextStyle(
+                color: kAccent,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (_apkUrl.isNotEmpty)
+                  FilledButton.tonalIcon(
+                    key: const ValueKey('download_apk'),
+                    onPressed: () => _open(_apkUrl),
+                    icon: const Icon(Icons.download),
+                    label: Text(strings.downloadApk),
+                  ),
+                OutlinedButton.icon(
+                  key: const ValueKey('open_release'),
+                  onPressed: () => _open(_releaseUrl),
+                  icon: const Icon(Icons.open_in_new),
+                  label: Text(strings.openRelease),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+          ],
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton.tonalIcon(
+              key: const ValueKey('check_updates'),
+              onPressed: _checking ? null : _check,
+              icon: _checking
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.system_update_alt),
+              label: Text(
+                _checking ? strings.checkingUpdates : strings.checkUpdates,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

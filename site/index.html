@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peshka: Russian draughts 8×8 analysis for draughts.io (offline, open source)</title>
-<meta name="description" content="Peshka is a free, open-source Android app that reads a Russian draughts 8×8 board on draughts.io, finds the best move with a built-in Go engine and shows it in a floating panel and arrow. On-device, no internet permission.">
+<meta name="description" content="Peshka is a free, open-source Android app that reads a Russian draughts 8×8 board on draughts.io, finds the best move with a built-in Go engine and shows it in a floating panel and arrow. Works offline; internet is only used for the manual update check.">
 <link rel="canonical" href="https://bananomonkey.github.io/peshka-android/">
 <link rel="alternate" hreflang="en" href="https://bananomonkey.github.io/peshka-android/">
 <link rel="alternate" hreflang="ru" href="https://bananomonkey.github.io/peshka-android/ru/">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Peshka">
 <meta property="og:title" content="Peshka: Russian draughts analysis over draughts.io">
-<meta property="og:description" content="Reads the board, finds the best move with a built-in engine, shows it in a floating panel and arrow. On-device, no internet permission, free and open source.">
+<meta property="og:description" content="Reads the board, finds the best move with a built-in engine, shows it in a floating panel and arrow. Offline analysis; internet only for the manual GitHub update check, free and open source.">
 <meta property="og:url" content="https://bananomonkey.github.io/peshka-android/">
 <meta property="og:image" content="https://bananomonkey.github.io/peshka-android/images/banner.png">
 <meta property="og:image:width" content="1280">
@@ -65,7 +65,7 @@
         "Offline game against the engine on its own board with three levels, undo, save/resume, PDN export/import and draw detection",
         "Fair-play reminder: hints and auto-play against other people without their consent are unfair",
         "8 interface languages including Russian, English and Simplified Chinese",
-        "No internet permission, no ads, no accounts, no analytics"
+        "Manual GitHub update check only when you tap the button (INTERNET permission since 1.2.0), no ads, no accounts, no analytics"
       ],
       "author": { "@type": "Person", "name": "bananomonkey", "url": "https://github.com/bananomonkey" },
       "sameAs": ["https://github.com/bananomonkey/peshka-android"]
@@ -74,7 +74,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "Is Peshka free and open source?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Peshka is free software under GPL-3.0, with no ads, accounts or paid features. The APK and the full source code are on GitHub." } },
-        { "@type": "Question", "name": "Does Peshka work offline and does it have internet permission?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it works fully offline. The release APK does not request the INTERNET permission at all. Board recognition, the Go engine, the panel and the offline game all run on the phone." } },
+        { "@type": "Question", "name": "Does Peshka work offline and does it have internet permission?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, board recognition, the Go engine, the panel and the offline game work fully offline. The published 1.1.1 APK does not request the INTERNET permission at all. Starting with 1.2.0 the app requests INTERNET only when you tap Check for updates in Settings to read the latest release from GitHub; there are no background requests or telemetry." } },
         { "@type": "Question", "name": "What is the offline game for if the bot cannot see draughts.io?", "acceptedAnswer": { "@type": "Answer", "text": "The offline game is a full game against the built-in engine on its own board inside Peshka. It is a training and analysis mode, an alternative when you do not want to use draughts.io or screen capture, a fallback when recognition is unavailable, and a demo of auto-play without an accessibility service: the bot can play both your move and the opponent's reply locally." } },
         { "@type": "Question", "name": "Which draughts rules does it support?", "acceptedAnswer": { "@type": "Answer", "text": "Russian draughts 8×8: mandatory captures, men can capture backwards, multi-capture series, flying kings, promotion to king during a series with continuation, and no capturing the same piece twice." } },
         { "@type": "Question", "name": "Which languages does the interface support?", "acceptedAnswer": { "@type": "Answer", "text": "Russian, English, Spanish, Portuguese, French, German, Turkish and Simplified Chinese. The choice applies to the Flutter UI, the floating panel, the notification and native error messages." } },
@@ -109,7 +109,7 @@
   <div class="wrap">
     <div>
       <h1>Russian draughts analysis over draughts.io</h1>
-      <p class="lead"><b>Peshka</b> is a free Android app that reads an 8×8 Russian draughts board from your screen, finds the best move with a built-in Go engine and shows it in a floating panel and arrow. Everything runs on the phone — the APK has <b>no internet permission</b>.</p>
+      <p class="lead"><b>Peshka</b> is a free Android app that reads an 8×8 Russian draughts board from your screen, finds the best move with a built-in Go engine and shows it in a floating panel and arrow. Everything for the game runs on the phone — the 1.1.1 APK has <b>no internet permission</b>, and 1.2.0 uses the internet only when you tap <b>Check for updates</b>.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/bananomonkey/peshka-android/releases/latest"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20.5h14"/></svg>Download APK</a>
         <a class="btn" href="https://github.com/bananomonkey/peshka-android">Source on GitHub</a>
@@ -130,7 +130,7 @@
       <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 19 19 5M11 5h8v8"/><circle cx="6" cy="6" r="2.5"/></svg></span><h3>Arrow for every capture</h3><p>The recommended move is drawn as a translucent arrow over the game. With several mandatory captures the best is bright and auto-play uses exactly two taps: first and last square of the path.</p></div>
       <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 7h5M9.5 10.5h5M9.5 14h3"/></svg></span><h3>Floating panel</h3><p>Status, your side, whose turn it is, recommendation, evaluation and depth. Drag it by the header, collapse it, switch the turn or quickly restart recognition with <span class="glyph">↻</span>.</p></div>
       <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg></span><h3>Hints only on your turn</h3><p>While the opponent is thinking, the recommendation, arrows and alternative captures are hidden. The turn queue survives recognition glitches and warm wooden themes.</p></div>
-      <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M12 15v2.5"/></svg></span><h3>Private by design</h3><p>No internet permission, no accounts, no ads, no analytics. Screen frames are processed in memory and never stored or sent anywhere. Source code is open under GPL-3.0.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M12 15v2.5"/></svg></span><h3>Private by design</h3><p>No accounts, no ads, no analytics. Screen frames are processed in memory and never stored or sent anywhere. The 1.1.1 APK has no internet permission; 1.2.0 uses it only for the manual update check in Settings. Source code is open under GPL-3.0.</p></div>
     </div>
   </div>
 </section>
@@ -254,11 +254,12 @@
 <section id="privacy">
   <div class="wrap">
     <h2>Privacy and permissions</h2>
-    <p class="sub">Peshka has no servers, accounts, ads or analytics, and the release APK does not request the <code>INTERNET</code> permission. You can check it with <code>aapt2 dump permissions Peshka-1.1.1.apk</code>.</p>
+    <p class="sub">Peshka has no Peshka servers, accounts, ads or analytics. The 1.1.1 APK does not request the <code>INTERNET</code> permission; starting with 1.2.0 it is used only for the user-initiated update check against GitHub Releases (no background requests). You can check the 1.1.1 APK with <code>aapt2 dump permissions Peshka-1.1.1.apk</code>.</p>
     <div class="grid two">
       <div class="card"><h3>Screen capture</h3><p>Android asks for confirmation every session and shows a foreground notification. Frames are processed in memory for recognition only and are never written to disk or transmitted. Analysis pauses while Peshka is in front.</p></div>
       <div class="card"><h3>Display over other apps</h3><p>Used to draw the floating panel and arrow over the game. It gives no access to screen content.</p></div>
       <div class="card"><h3>Accessibility service (optional)</h3><p>Only taps recommended moves on your turn. Reads the active window's package name to avoid tapping inside Peshka; never reads text or screen content. Off by default.</p></div>
+      <div class="card"><h3>Update check (1.2.0)</h3><p>Only runs when you tap <b>Check for updates</b> in Settings. Reads the public GitHub Releases API for this repository, compares versions and opens the release or APK in your browser if you choose. No background checks, no telemetry, no uploaded screen or settings data.</p></div>
       <div class="card"><h3>Your data</h3><p>Settings and recent recognised positions stay in the app's private storage on the phone. No cloud sync, no telemetry, no crash reporters.</p></div>
     </div>
     <p class="meta" style="margin-top:18px">Read the full <a href="https://github.com/bananomonkey/peshka-android/blob/main/PRIVACY.md">Privacy policy</a> (English and Russian).</p>
@@ -270,12 +271,12 @@
     <h2>Questions and answers</h2>
     <p class="sub">Short answers; more details are in the <a href="https://github.com/bananomonkey/peshka-android#readme">README</a>.</p>
     <details open><summary>Is Peshka free and open source?</summary><p>Yes. Peshka is free software under GPL-3.0, with no ads, accounts or paid features. The source code and APK are on GitHub.</p></details>
-    <details><summary>Does it work offline? Does it have internet permission?</summary><p>Yes, it works fully offline and the release APK does not request the <code>INTERNET</code> permission at all. Recognition, the engine, the panel and the offline game all run on the phone.</p></details>
+    <details><summary>Does it work offline? Does it have internet permission?</summary><p>Yes, recognition, the engine, the panel and the offline game work fully offline. The published 1.1.1 APK does not request the <code>INTERNET</code> permission at all. Starting with 1.2.0 the app requests <code>INTERNET</code> only when you tap <b>Check for updates</b> in Settings to read the latest release from GitHub; there are no background requests or telemetry.</p></details>
     <details><summary>What is the point of the offline game if the bot cannot see draughts.io?</summary><p>The offline game is a full game against the built-in engine on its own board inside Peshka. It is a training and analysis mode against the same engine, an alternative when you do not want to use draughts.io or screen capture, a fallback if recognition is unavailable, and a demo of auto-play without an accessibility service: the bot can play both your move and the opponent's reply locally. It supports undo, save/resume, PDN export/import and draw detection (threefold repetition; 15 moves by each side with kings only and no captures).</p></details>
     <details><summary>Which rules are supported?</summary><p>Russian draughts 8×8: mandatory captures, men capture backwards, multi-capture series, flying kings, promotion to king during a series with continuation, and no capturing the same piece twice. International 10×10 and English draughts are not implemented.</p></details>
     <details><summary>Which languages does the interface support?</summary><p>Russian, English, Spanish, Portuguese, French, German, Turkish and Simplified Chinese. The language applies to the Flutter UI, the floating panel, the notification and native error messages.</p></details>
     <details><summary>How well does it recognise draughts.io boards?</summary><p>Peshka recognises boards, men, kings and highlights on classic dark and warm wooden themes, including Chat Arena boards. It is tested on 15 real phone screenshots and synthetic frames. If a theme is too different, Peshka honestly says the position could not be recognised instead of guessing; there is no manual calibration editor.</p></details>
-    <details><summary>Was it tested on a real phone?</summary><p>Yes. Peshka 1.0.0 was tested on a physical Tecno Spark 30, and the 1.0.0 release was also installed and smoke-tested on an Android 11 emulator: onboarding, all tabs and screens, floating panel, <span class="glyph blue">↻</span> restart and stopping via <span class="glyph red">■</span> in English, Russian and Chinese. Recognition is covered by real phone screenshots and 15 fixtures. The 1.1.x changes (offline undo/save/resume, PDN, draw detection, fair play, multi-capture taps) are covered by Flutter widget and Kotlin JVM tests. Reports from other phones, themes and auto-play setups are welcome — see the Phone report issue template.</p></details>
+    <details><summary>Was it tested on a real phone?</summary><p>Yes. Peshka 1.0.0 was tested on a physical Tecno Spark 30, and the 1.0.0 release was also installed and smoke-tested on an Android 11 emulator: onboarding, all tabs and screens, floating panel, <span class="glyph blue">↻</span> restart and stopping via <span class="glyph red">■</span> in English, Russian and Chinese. Recognition is covered by real phone screenshots and 15 fixtures. The 1.1.x changes (offline undo/save/resume, PDN, draw detection, fair play, multi-capture taps) and the 1.2.0 update check and translation pass are covered by Flutter widget and Kotlin JVM tests. Reports from other phones, themes and auto-play setups are welcome — see the Phone report issue template.</p></details>
     <details><summary>What are the known limits?</summary><p>The offline game has no manual board editor yet; the release APK is signed with the standard Android debug key for sideloading, not for Google Play; and only Russian draughts 8×8 is supported.</p></details>
   </div>
 </section>
@@ -293,7 +294,8 @@
     </div>
     <pre><code># verify the download
 sha256sum Peshka-1.1.1.apk
-# check that there is no INTERNET permission
+# check that the 1.1.1 APK has no INTERNET permission
+# (1.2.0 adds INTERNET only for the manual update check in Settings)
 aapt2 dump permissions Peshka-1.1.1.apk</code></pre>
   </div>
 </section>

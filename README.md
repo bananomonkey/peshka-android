@@ -16,8 +16,9 @@
 **Peshka** (Russian *пешка*, "pawn") is a free, open-source Android app that watches a **Russian draughts 8×8**
 game on **draughts.io** and helps you find the best move. It reads the board, the pieces and the turn from your
 screen, searches with a built-in Go engine and shows the recommended move in a floating panel and a translucent
-arrow over the game. Everything runs on the phone: the release APK **does not even request the INTERNET
-permission**.
+arrow over the game. Board recognition, the engine and the offline game run on the phone. The published 1.1.1
+APK does not even request the `INTERNET` permission; 1.2.0 adds it only for a manual update check in Settings
+(no background requests).
 
 By default Peshka only suggests moves. If you turn on **auto-play** in Settings, an optional accessibility service
 taps the move for your side on draughts.io. There is also a complete **offline game** against the built-in engine
@@ -34,6 +35,7 @@ SHA-256 of `Peshka-1.1.1.apk`:
 release). The APK is signed with the standard Android debug key for easy sideloading and is not on Google Play;
 it uses the same signing key as 1.0.0 and 1.1.0, so it installs over them.
 All releases: [github.com/bananomonkey/peshka-android/releases](https://github.com/bananomonkey/peshka-android/releases).
+The manual update check described below is in the 1.2.0 source; the 1.1.1 APK above does not have it yet.
 
 ## What it does
 
@@ -63,6 +65,9 @@ All releases: [github.com/bananomonkey/peshka-android/releases](https://github.c
   enabled the bot also plays your moves locally, without the accessibility service.
 - **Fair play**: Peshka is a training and analysis assistant. Settings and onboarding remind you that using
   hints or auto-play against other people without their consent is unfair.
+- **Update check** (1.2.0): a **Check for updates** button in Settings asks the GitHub Releases API for the
+  latest version, compares it with the installed one and offers **Download APK** / **Open release on GitHub**
+  in the system browser. Nothing is checked in the background.
 - **3 tabs** — Analysis, Game, Settings — with swipe navigation between them.
 - **8 interface languages**: Русский, English, Español, Português, Français, Deutsch, Türkçe and 简体中文
   (Simplified Chinese). The choice is made on first launch and can be changed in Settings; it applies to the
@@ -158,7 +163,8 @@ It is useful as:
 
 ## Privacy and permissions
 
-Peshka has no servers, accounts, ads or analytics, and the APK contains no internet permission. It requests:
+Peshka has no Peshka servers, accounts, ads or analytics. The published 1.1.1 APK contains no internet
+permission; 1.2.0 requests `INTERNET` only for the manual update check below. It requests:
 
 - **Screen capture (`MediaProjection`)** — to read the game board while analysis is running; frames are processed
   in memory and never stored or sent anywhere.
@@ -166,6 +172,9 @@ Peshka has no servers, accounts, ads or analytics, and the APK contains no inter
 - **Notifications and a foreground service** — Android requires a visible notification while screen capture runs.
 - **Accessibility service** (optional, off by default) — only to tap recommended moves on your turn; it never
   reads window content and ignores events while the Peshka app is in the foreground.
+- **Internet** (`INTERNET`, 1.2.0+) — only when you tap **Check for updates** in Settings: reads the public
+  GitHub Releases API for this repository to compare versions and lets you open the release or APK in the
+  browser. No background checks, no telemetry, no uploaded settings or screen data.
 
 See [PRIVACY.md](PRIVACY.md) for details (English and Russian).
 
@@ -320,8 +329,9 @@ python3 tool/generate_icon.py          # launcher icon
   Tecno Spark 30 (see [Tested phones](#tested-phones)). The 1.0.0 release APK was also installed and smoke-tested
   on an Android 11 (API 30) x86_64 emulator: onboarding with 8 languages, 3 tabs, all screens and the floating
   panel in English, Russian and Chinese, start of screen capture, `↻` restart without crashing and stopping via
-  `■`. The 1.1.x changes (offline undo/save/PDN/draw, fair play, multi-capture taps) are covered by Flutter widget and Kotlin JVM tests. Reports from
-  other phones, themes and auto-play setups are welcome.
+  `■`. The 1.1.x changes (offline undo/save/PDN/draw, fair play, multi-capture taps) and the 1.2.0 update check
+  and translation pass are covered by Flutter widget and Kotlin JVM tests. Reports from other phones, themes
+  and auto-play setups are welcome.
 - **Recognition** is covered by 15 real screenshots and synthetic frames, but draughts.io themes keep changing;
   if a theme or scale is very different, Peshka honestly reports that the position could not be recognised
   instead of guessing. There is no manual calibration or position editor any more.
@@ -331,7 +341,9 @@ python3 tool/generate_icon.py          # launcher icon
   variant with the move chip.
 - **Signed with the debug key**, so the APK is suitable for sideloading and testing, not for Google Play.
 - Only **Russian draughts 8×8** is supported; international 10×10 and English draughts are not implemented.
-- **No internet permission** also means there is no online leaderboard, cloud sync or in-app update checker.
+- **No network unless you ask for an update check**: there is no online leaderboard, cloud sync, telemetry or
+  automatic background update check. Version 1.1.1 and older had no `INTERNET` permission at all; 1.2.0 uses it
+  only for the manual button in Settings.
 
 ## Tested phones
 
