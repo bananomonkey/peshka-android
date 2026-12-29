@@ -3,6 +3,17 @@
 All notable changes to Peshka. Versions follow `versionName` in `pubspec.yaml`; each release's notes are taken
 from its section here.
 
+## Unreleased
+
+### Translations
+
+- Applied Chinese review suggestions (#2): 局面 for position, 轮到白方/轮到黑方 and 轮到你/轮到对手 for
+  turn wording, 录制屏幕 for screen-capture wording, 电脑 for the bot, 强 for the Strong level, 导入 for
+  loading a PDN, 暂无保存的对局, 你执哪方, plus matching native panel and accessibility strings.
+- Applied Turkish review suggestions (#7): “Taş alma:”, “Sıra beyazda/siyahta”, “Rakibin sırası”,
+  “Geçerli hamleler”, “Erişilebilirlik ayarlarını aç”, draw/15-move and fair-play wording, plus matching
+  native panel and accessibility strings.
+
 ## 1.1.0 — 2026-12-20
 
 ### Offline game

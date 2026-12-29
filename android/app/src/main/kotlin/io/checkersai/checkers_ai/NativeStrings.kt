@@ -68,7 +68,7 @@ object NativeStrings {
             "ru" to "Анализ активен", "en" to "Analysis active",
             "es" to "Análisis activo", "pt" to "Análise ativa",
             "fr" to "Analyse active", "de" to "Analyse aktiv", "tr" to "Analiz aktif",
-            "zh" to "分析运行中"
+            "zh" to "分析进行中"
         ),
         "statusWaitFrame" to mapOf(
             "ru" to "Ожидание первого кадра", "en" to "Waiting for the first frame",
@@ -81,13 +81,13 @@ object NativeStrings {
             "ru" to "Захват активен", "en" to "Capture active",
             "es" to "Captura activa", "pt" to "Captura ativa",
             "fr" to "Capture active", "de" to "Aufnahme aktiv", "tr" to "Yakalama aktif",
-            "zh" to "屏幕捕获运行中"
+            "zh" to "录制屏幕中"
         ),
         "statusCaptureStopped" to mapOf(
             "ru" to "Захват остановлен", "en" to "Capture stopped",
             "es" to "Captura detenida", "pt" to "Captura interrompida",
             "fr" to "Capture arrêtée", "de" to "Aufnahme gestoppt", "tr" to "Yakalama durduruldu",
-            "zh" to "屏幕捕获已停止"
+            "zh" to "录制屏幕已停止"
         ),
         "statusManualTurn" to mapOf(
             "ru" to "Ожидание хода...", "en" to "Waiting for your move...",
@@ -100,15 +100,15 @@ object NativeStrings {
             "ru" to "Ход соперника — подсказка скрыта", "en" to "Opponent's turn — hint hidden",
             "es" to "Turno del rival — pista oculta", "pt" to "Vez do adversário — dica oculta",
             "fr" to "Tour de l'adversaire — indice masqué", "de" to "Gegner am Zug — Hinweis versteckt",
-            "tr" to "Rakip sırası — ipucu gizli",
-            "zh" to "对手回合 — 提示已隐藏"
+            "tr" to "Rakibin sırası — ipucu gizli",
+            "zh" to "轮到对手 — 提示已隐藏"
         ),
         "statusRecognitionFailed" to mapOf(
             "ru" to "Не удалось распознать позицию", "en" to "Failed to recognize the position",
             "es" to "No se pudo reconocer la posición", "pt" to "Não foi possível reconhecer a posição",
             "fr" to "Impossible de reconnaître la position", "de" to "Position konnte nicht erkannt werden",
             "tr" to "Konum tanınamadı",
-            "zh" to "无法识别棋局"
+            "zh" to "无法识别局面"
         ),
         "engineErrorMsg" to mapOf(
             "ru" to "Ошибка движка", "en" to "Engine error",
@@ -138,13 +138,13 @@ object NativeStrings {
             "ru" to "Сторона: авто ({1})", "en" to "Side: auto ({1})",
             "es" to "Lado: auto ({1})", "pt" to "Lado: auto ({1})",
             "fr" to "Côté: auto ({1})", "de" to "Seite: auto ({1})", "tr" to "Taraf: otomatik ({1})",
-            "zh" to "执方：自动（{1}）"
+            "zh" to "你执哪方：自动（{1}）"
         ),
         "panelSide" to mapOf(
             "ru" to "Сторона: {1}", "en" to "Side: {1}",
             "es" to "Lado: {1}", "pt" to "Lado: {1}",
             "fr" to "Côté: {1}", "de" to "Seite: {1}", "tr" to "Taraf: {1}",
-            "zh" to "执方：{1}"
+            "zh" to "你执哪方：{1}"
         ),
         "turnChoose" to mapOf(
             "ru" to "Очередь: выберите в приложении", "en" to "Turn: choose in the app",
@@ -163,8 +163,8 @@ object NativeStrings {
             "ru" to "Ход: скрыт (ход соперника)", "en" to "Move: hidden (opponent's turn)",
             "es" to "Jugada: oculta (turno del rival)", "pt" to "Jogada: oculta (vez do adversário)",
             "fr" to "Coup: masqué (tour adverse)", "de" to "Zug: versteckt (Gegner am Zug)",
-            "tr" to "Hamle: gizli (rakip sırası)",
-            "zh" to "走法：已隐藏（对手回合）"
+            "tr" to "Hamle: gizli (rakibin sırası)",
+            "zh" to "走法：已隐藏（轮到对手）"
         ),
         "moveLabel" to mapOf(
             "ru" to "Ход: {1}", "en" to "Move: {1}",
@@ -193,8 +193,8 @@ object NativeStrings {
         "summaryOpponent" to mapOf(
             "ru" to "ход соперника", "en" to "opponent's turn", "es" to "turno del rival",
             "pt" to "vez do adversário", "fr" to "tour adverse", "de" to "Gegner am Zug",
-            "tr" to "rakip sırası",
-            "zh" to "对手回合"
+            "tr" to "rakibin sırası",
+            "zh" to "轮到对手"
         ),
         "summarySearch" to mapOf(
             "ru" to "поиск…", "en" to "searching…", "es" to "buscando…", "pt" to "pesquisando…",
@@ -281,7 +281,7 @@ object NativeStrings {
             "ru" to "Захват экрана", "en" to "Screen capture",
             "es" to "Captura de pantalla", "pt" to "Captura de tela",
             "fr" to "Capture d'écran", "de" to "Bildschirmaufnahme", "tr" to "Ekran yakalama",
-            "zh" to "屏幕捕获"
+            "zh" to "屏幕录制"
         ),
         "notifChannelDesc" to mapOf(
             "ru" to "Анализ доски и рекомендуемый ход", "en" to "Board analysis and recommended move",
@@ -295,7 +295,7 @@ object NativeStrings {
             "es" to "Análisis del tablero activo", "pt" to "Análise do tabuleiro ativa",
             "fr" to "Analyse du plateau active", "de" to "Brettanalyse aktiv",
             "tr" to "Tahta analizi aktif",
-            "zh" to "棋盘分析运行中"
+            "zh" to "棋盘分析进行中"
         ),
         "notifStop" to mapOf(
             "ru" to "Остановить", "en" to "Stop", "es" to "Detener", "pt" to "Parar",
@@ -311,7 +311,7 @@ object NativeStrings {
             "pt" to "Sem permissão para desenhar sobre outros apps",
             "fr" to "Pas d'autorisation de superposer aux autres applications",
             "de" to "Keine Berechtigung, über anderen Apps zu zeichnen",
-            "tr" to "Diğer uygulamaların üzerine çizme izni yok",
+            "tr" to "Diğer uygulamaların üzerinde gösterme izni yok",
             "zh" to "没有悬浮窗权限"
         ),
         "errProjection" to mapOf(
@@ -322,7 +322,7 @@ object NativeStrings {
             "fr" to "Impossible d'accéder à la capture d'écran",
             "de" to "Zugriff auf Bildschirmaufnahme fehlgeschlagen",
             "tr" to "Ekran yakalamaya erişilemedi",
-            "zh" to "无法获取屏幕捕获权限"
+            "zh" to "无法获取录制屏幕权限"
         ),
         "errOverlays" to mapOf(
             "ru" to "Не удалось показать плавающие окна: {1}",
@@ -342,7 +342,7 @@ object NativeStrings {
             "fr" to "Impossible de démarrer la capture d'écran : {1}",
             "de" to "Bildschirmaufnahme konnte nicht gestartet werden: {1}",
             "tr" to "Ekran yakalama başlatılamadı: {1}",
-            "zh" to "无法启动屏幕捕获：{1}"
+            "zh" to "无法启动屏幕录制：{1}"
         ),
         "errCaptureResize" to mapOf(
             "ru" to "Не удалось изменить размер захвата: {1}",
@@ -389,7 +389,7 @@ object NativeStrings {
             "ru" to "Некорректная позиция", "en" to "Invalid position",
             "es" to "Posición no válida", "pt" to "Posição inválida",
             "fr" to "Position invalide", "de" to "Ungültige Stellung", "tr" to "Geçersiz konum",
-            "zh" to "无效棋局"
+            "zh" to "无效局面"
         ),
         "errGeneric" to mapOf(
             "ru" to "ошибка", "en" to "error",

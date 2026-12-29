@@ -53,12 +53,12 @@ falls back to Russian when a language is missing, but tests and users expect eve
 |---|---|---|---|
 | Russian | `ru` | reference | — |
 | English | `en` | reference | — |
-| Simplified Chinese | `zh` | needed | [#2](https://github.com/bananomonkey/peshka-android/issues/2) |
+| Simplified Chinese | `zh` | reviewed by @chinalaunchkit (2026-12-29) | [#2](https://github.com/bananomonkey/peshka-android/issues/2) |
 | Spanish | `es` | needed | [#3](https://github.com/bananomonkey/peshka-android/issues/3) |
 | Portuguese | `pt` | needed | [#4](https://github.com/bananomonkey/peshka-android/issues/4) |
 | French | `fr` | needed | [#5](https://github.com/bananomonkey/peshka-android/issues/5) |
 | German | `de` | needed | [#6](https://github.com/bananomonkey/peshka-android/issues/6) |
-| Turkish | `tr` | needed | [#7](https://github.com/bananomonkey/peshka-android/issues/7) |
+| Turkish | `tr` | source-text suggestions by @AKM-8byte (2026-12-25, AI-assisted); layout check pending | [#7](https://github.com/bananomonkey/peshka-android/issues/7) |
 
 When a language has been reviewed by a native speaker, add the reviewer's name/handle and date here and close
 the language issue.
