@@ -3,7 +3,7 @@
 All notable changes to Peshka. Versions follow `versionName` in `pubspec.yaml`; each release's notes are taken
 from its section here.
 
-## Unreleased
+## 1.1.1 — 2026-12-29
 
 ### Translations
 
@@ -13,6 +13,18 @@ from its section here.
 - Applied Turkish review suggestions (#7): “Taş alma:”, “Sıra beyazda/siyahta”, “Rakibin sırası”,
   “Geçerli hamleler”, “Erişilebilirlik ayarlarını aç”, draw/15-move and fair-play wording, plus matching
   native panel and accessibility strings.
+
+### Tests
+
+- Added Kotlin and Flutter regression tests for multi-capture moves: auto-play sends only two taps
+  (`path.first()` and `path.last()`) even for a four-capture path, and the offline game selects the final
+  landing square and offers move chips when several capture routes share the same start and end.
+
+### Packaging and tests
+
+- Release APK `Peshka-1.1.1.apk` for Android 8.0+ (API 26), ABIs `arm64-v8a`, `armeabi-v7a`, `x86_64`, with no
+  `INTERNET` permission, signed with the same debug key as 1.0.0 and 1.1.0 so it installs over them.
+- Tests: 70 Flutter/Dart, 27 Go and 62 Kotlin JVM; CI also checks documentation links, images and anchors.
 
 ## 1.1.0 — 2026-12-20
 

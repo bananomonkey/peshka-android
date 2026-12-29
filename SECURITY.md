@@ -27,12 +27,12 @@ attacks that require an already rooted or compromised phone.
 Each release includes `SHA256SUMS.txt` next to the APK. Compare it before installing:
 
 ```bash
-sha256sum Peshka-1.1.0.apk
-# a79ba1d4e3f7c2bc5951ac428de906e79dd8e3af19db28fc2a4e4472d4d71bbb  Peshka-1.1.0.apk
+sha256sum Peshka-1.1.1.apk
+# 185b25d7b364aef09e7e7d0f33723bbd2fed933c6b616b77756ba7c35a0902c5  Peshka-1.1.1.apk
 ```
 
-`Peshka-1.1.0.apk` is signed with the standard Android debug key (this is a sideloaded, open-source build, not a
+`Peshka-1.1.1.apk` is signed with the standard Android debug key (this is a sideloaded, open-source build, not a
 Google Play release) using the same key as 1.0.0, so it installs over it. You can inspect the signer with
-`apksigner verify --print-certs Peshka-1.1.0.apk`, and verify the requested permissions with
-`aapt2 dump permissions Peshka-1.1.0.apk` — there is no `INTERNET` permission. You can always rebuild the APK
+`apksigner verify --print-certs Peshka-1.1.1.apk`, and verify the requested permissions with
+`aapt2 dump permissions Peshka-1.1.1.apk` — there is no `INTERNET` permission. You can always rebuild the APK
 from the tagged source as described in the README.

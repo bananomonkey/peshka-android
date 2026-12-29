@@ -27,12 +27,12 @@ on its own board, which works without any screen capture or accessibility servic
 
 | File | Size | Android | ABIs |
 |---|---|---|---|
-| [Peshka-1.1.0.apk](https://github.com/bananomonkey/peshka-android/releases/download/v1.1.0/Peshka-1.1.0.apk) | 56.9 MiB (59,645,277 bytes) | 8.0+ (API 26) | `arm64-v8a`, `armeabi-v7a`, `x86_64` |
+| [Peshka-1.1.1.apk](https://github.com/bananomonkey/peshka-android/releases/download/v1.1.1/Peshka-1.1.1.apk) | 56.9 MiB (59,645,257 bytes) | 8.0+ (API 26) | `arm64-v8a`, `armeabi-v7a`, `x86_64` |
 
-SHA-256 of `Peshka-1.1.0.apk`:
-`a79ba1d4e3f7c2bc5951ac428de906e79dd8e3af19db28fc2a4e4472d4d71bbb` (also attached as `SHA256SUMS.txt` to the
+SHA-256 of `Peshka-1.1.1.apk`:
+`185b25d7b364aef09e7e7d0f33723bbd2fed933c6b616b77756ba7c35a0902c5` (also attached as `SHA256SUMS.txt` to the
 release). The APK is signed with the standard Android debug key for easy sideloading and is not on Google Play;
-it uses the same signing key as 1.0.0, so it installs over it.
+it uses the same signing key as 1.0.0 and 1.1.0, so it installs over them.
 All releases: [github.com/bananomonkey/peshka-android/releases](https://github.com/bananomonkey/peshka-android/releases).
 
 ## What it does
@@ -192,7 +192,7 @@ emulator; physical-device tests were done on a Tecno Spark 30 (see [Tested phone
 
 ## Install and first run
 
-1. Download `Peshka-1.1.0.apk` from [Releases](https://github.com/bananomonkey/peshka-android/releases/latest)
+1. Download `Peshka-1.1.1.apk` from [Releases](https://github.com/bananomonkey/peshka-android/releases/latest)
    and open it on the phone (allow installing from this source if Android asks).
 2. On first launch choose the interface language. The **Analysis** tab opens.
 3. Tap **Start analysis**. Android will ask for notifications, "display over other apps" and screen capture
@@ -320,7 +320,7 @@ python3 tool/generate_icon.py          # launcher icon
   Tecno Spark 30 (see [Tested phones](#tested-phones)). The 1.0.0 release APK was also installed and smoke-tested
   on an Android 11 (API 30) x86_64 emulator: onboarding with 8 languages, 3 tabs, all screens and the floating
   panel in English, Russian and Chinese, start of screen capture, `↻` restart without crashing and stopping via
-  `■`. The 1.1.0 changes (offline undo/save/PDN/draw, fair play) are covered by Flutter widget tests. Reports from
+  `■`. The 1.1.x changes (offline undo/save/PDN/draw, fair play, multi-capture taps) are covered by Flutter widget and Kotlin JVM tests. Reports from
   other phones, themes and auto-play setups are welcome.
 - **Recognition** is covered by 15 real screenshots and synthetic frames, but draughts.io themes keep changing;
   if a theme or scale is very different, Peshka honestly reports that the position could not be recognised
